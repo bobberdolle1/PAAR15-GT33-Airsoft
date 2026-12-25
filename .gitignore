@@ -1,0 +1,27 @@
+# Python bytecode & environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# Blender & temporary render outputs
+*.blend1
+*.blend2
+tmp_frames/
+renders_tmp/
+*.tmp
+
+# Local third-party source CAD archives (download from upstream Thingiverse/GrabCAD; do not commit)
+sources/
+*.zip
+*.7z
+*.rar
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
