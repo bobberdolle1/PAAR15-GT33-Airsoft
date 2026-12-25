@@ -20,8 +20,8 @@ UPSTREAM ATTRIBUTION & THIRD-PARTY CREDITS
             paar15_gt33_buffer_tube_qsc.stl, paar15_gt33_sling_plate_qsc.stl)
             are derivative adaptations of PAAR15 V4 EVO engineered specifically for
             the Chuangyan GT3.3 PRO (LDX V2 7075 CNC split gearbox) with +4.60 mm
-            synchronized nose offset, zero-filing mag-release geometry, continuous
-            10.00 mm Picatinny rail pitch, and a zero-gearbox-load QSC buffer mount.
+            synchronized nose offset, modified mag-release geometry, nominal
+            10.00 mm rail pitch, and a separate QSC buffer mount.
             Untouched original PAAR15 V4 EVO STLs are NOT redistributed in this
             repository — please download them directly from Thingiverse #5550605.
 
@@ -29,7 +29,7 @@ UPSTREAM ATTRIBUTION & THIRD-PARTY CREDITS
    Author:  MeowCha
    Source:  GrabCAD ("LDT's Ver.2 Gearbox")
    Usage:   Reference 3D STEP model used strictly for clearance, hole-alignment,
-            and kinematic verification (0.000 mm^3 collision audit). The original
+            and kinematic studies of selected reference pairs. The original
             STEP file is NOT redistributed in this repository.
 
 3. Airsoft M4 Model (M4 Assemblage.step)

@@ -4,13 +4,11 @@
 классической лесной M4 (с перспективой DMR) на 7075 CNC сплит-гирбоксе
 Chuangyan GT3.3 PRO (LDX, 9 мм) под принтер Flyingbear Ghost 6 (Zohan / Volcano 0.4).
 
-Правило допусков (согласовано с docs/02_printing_guide_fbg6_abs.md):
-  Все детали строятся в НОМИНАЛ + монтажный зазор (+0.05..0.10 мм плотная посадка,
-  +0.15..0.20 мм скольжение). Усадку Creality Hyper ABS (~0.5%) компенсировать
-  глобально в слайсере (OrcaSlicer: Shrinkage = 99.5% / PrusaSlicer: 100.5%),
-  чтобы одни и те же STL подходили и для примерки из PLA+, и для боевой печати из ABS/PETG.
+Инженерный прототип Rev 2. STL строятся в номинале с проектными зазорами.
+Отдельно оцениваются габариты при заданной компенсации XY и внешнем бриме.
+Посадки, работу механизмов и реальные траектории принтера это не проверяет.
 
-Генерируемые файлы (по умолчанию в stl/calibration/, можно переопределить --out-dir):
+Генерируемые файлы (stl/calibration/ в публикации, stl/ в рабочем проекте; --out-dir):
   1. gt33_nose_bushing_15to12.stl          — основная центрирующая втулка Ø15→Ø12 мм (Nominal)
   2. gt33_nose_bushing_15to12_fit_kit.stl  — набор из 4 втулок посадки (H=1.20 мм: Ø15.0/15.5 → Ø12.0/11.5 мм)
   3. gt33_hopup_spacer_kit.stl             — набор 4 калибровочных шайб хоп-апа (0.5/1.0/1.5/2.0 мм)
@@ -21,7 +19,7 @@ Chuangyan GT3.3 PRO (LDX, 9 мм) под принтер Flyingbear Ghost 6 (Zoha
 from __future__ import annotations
 
 import argparse
-import os
+from importlib.util import find_spec
 import struct
 import sys
 from pathlib import Path
@@ -33,19 +31,18 @@ import numpy as np
 # 1. ПАРАМЕТРЫ ПРОЕКТА (править под реальные замеры штангелем!)
 # =============================================================================
 
-# Безопасная зона печати Flyingbear Ghost 6 + Zohan (Stealthburner) под ABS:
+# ASSUMED: расчётное окно Ghost 6 + Zohan и сценарии OrcaSlicer, не профиль печати.
 FBG6_SAFE_BOX_MM = (230.0, 190.0, 195.0)
+BED_EPS_MM = 1e-4  # только численная погрешность STL float32
+SHRINKAGE_XY = 0.995
+BRIM_GAP_MM = 0.10
+BRIMS_MM = (8, 10)
 
 # --- Деталь 1: Центрирующая втулка морды GT3.3 (Ø15 мм -> Ø12 / Ø11.5 мм хоп-ап M4) ---
-# Морда GT3.3 двухступенчатая:
-#   - Внутреннее сквозное отверстие в стенке 2.7 мм: ~Ø11.85–12.0 мм (туда заходит шейка хопа).
-#   - Передняя мелкая контррасточка (с ушками на 3 и 9 ч): ~Ø15.15–15.20 мм, глубина ~1.35 мм.
-# Поэтому центрирующая втулка садится СТРОГО в мелкую контррасточку (высота 1.20 мм <= 1.35 мм,
-# строго заподлицо, 0 мм добавочного офсета к +4.6 мм!). Точный OD при необходимости поправить
-# по карте замеров из docs/01_mechanics_gt33.md.
-BUSHING_NOMINAL_OD = 14.90       # Наружный диаметр в контррасточку Ø15.0 мм (-0.10 мм плотно)
-BUSHING_NOMINAL_ID = 12.15       # Внутренний диаметр под Ø12.0 мм шейку хопа (+0.15 мм скольжение)
-BUSHING_HEIGHT = 1.20            # Высота строго <= 1.3 мм глубины контррасточки (заподлицо!)
+# ASSUMED: размеры для примерки. Проверить Ø и глубину выборки, шейку хопа и выступание.
+BUSHING_NOMINAL_OD = 14.90
+BUSHING_NOMINAL_ID = 12.15
+BUSHING_HEIGHT = 1.20
 BUSHING_CHAMFER = 0.20           # Фаска 45° на кромках (убирает слоновью ногу + заход хопа)
 BUSHING_SEGMENTS = 128           # Гладкость окружности
 
@@ -99,7 +96,7 @@ STAND_HIGH_TOP_Z = 152.0         # Полная высота стапеля (с 
 
 
 # =============================================================================
-# 2. ГЕОМЕТРИЧЕСКОЕ ЯДРО (100% WATERTIGHT 2-MANIFOLD MESHES)
+# 2. ГЕОМЕТРИЧЕСКОЕ ЯДРО
 # =============================================================================
 
 class Mesh:
@@ -138,7 +135,7 @@ def build_notched_ring(
     flange_h: float = 0.0,
 ) -> Mesh:
     """
-    Строит гарантированно замкнутое тело вращения (втулку или шайбу) с фасками 45°
+    Строит тело вращения (втулку или шайбу) с фасками 45°
     и опциональными V-насечками на внешнем ободе для быстрой маркировки размера.
     """
     r_out = od / 2.0
@@ -333,7 +330,7 @@ def build_hexgrid_solid(
 # =============================================================================
 
 def make_nose_bushing_nominal() -> Mesh:
-    """Основная центрирующая втулка Ø15 → Ø12 мм (H=1.20 мм, заподлицо в 1.3 мм контррасточку GT3.3)."""
+    """Основная примерочная втулка Ø15 → Ø12 мм."""
     return build_notched_ring(
         od=BUSHING_NOMINAL_OD,
         id_=BUSHING_NOMINAL_ID,
@@ -345,7 +342,7 @@ def make_nose_bushing_nominal() -> Mesh:
 
 
 def make_nose_bushing_fit_kit() -> Mesh:
-    """Набор из 4 калибровочных втулок (Tight / Nominal / Loose Ø12 + Narrow Ø11.5 мм) в сетке 2×2."""
+    """Набор из 4 втулок (Nominal / Loose / WideCB / Narrow) в сетке 2×2."""
     parts = []
     grid_positions = [(-10.0, -10.0), (10.0, -10.0), (-10.0, 10.0), (10.0, 10.0)]
     for (_name, od, id_, notches), (gx, gy) in zip(BUSHING_FIT_VARIANTS, grid_positions):
@@ -454,12 +451,9 @@ def make_bench_test_stand() -> Mesh:
         передняя часть корпуса ложится в нижнюю U-люльку (Z = 45 мм).
       - Режим 2 (с прикрученной рукоятью BCM MOD3 и 480-м мотором): подошва рукояти BCM MOD3
         фиксируется в том же заднем кармане (52 x 34 мм + сквозное окно под регулировочный
-        винт мотора), а благодаря наклону рукояти ~18° передняя часть GT3.3 точно ложится
-        в верхнюю U-люльку башни (Z = 138 мм). Позволяет снимать/ставить верхнюю половинку
-        сплит-гирбокса прямо на столе!
+        винт мотора). Наклон ~18° и высота верхней U-люльки (Z = 138 мм) требуют примерки.
       - В боковых крыльях плиты — 2 лотка (44 x 13 x 3.6 мм) для шиммов, втулок 9 мм и винтов M3.
-      - Скелетное основание + ферменная башня с 3 самоподдерживающимися 45° окнами дают
-        расход всего ~75–90 г белого PLA+ (3 стенки, 20% Gyroid) и печать 100% БЕЗ поддержек!
+      - Расход пластика и необходимость поддержек проверить в слайсере.
     """
     half_l = STAND_LENGTH / 2.0      # 85.0
     half_w = STAND_WIDTH / 2.0       # 38.0
@@ -666,18 +660,75 @@ def write_binary_stl(path: Path, mesh: Mesh, header_text: str) -> None:
         f.write(records.tobytes())
 
 
+def _check_shells(tris: np.ndarray, name: str) -> tuple[int, float]:
+    """Рёбра в точных координатах STL, один цикл вокруг вершины, объём каждой оболочки."""
+    _, indices = np.unique(tris.reshape(-1, 3), axis=0, return_inverse=True)
+    faces = indices.reshape(-1, 3).tolist()
+    edges = {}
+    for i, (a, b, c) in enumerate(faces):
+        for u, v in ((a, b), (b, c), (c, a)):
+            if (u, v) in edges:
+                raise ValueError(f"{name}: повторное направленное ребро {u} → {v}")
+            edges[u, v] = i
+    if any((v, u) not in edges for u, v in edges):
+        raise ValueError(f"{name}: открытая поверхность или несогласованный обход граней")
+
+    # Обход граней по рёбрам. Суммарный положительный объём может скрыть вывернутую шайбу.
+    visited = set()
+    shells = 0
+    total_volume6 = 0.0
+    face_volume6 = np.einsum("ij,ij->i", tris[:, 0], np.cross(tris[:, 1], tris[:, 2]))
+    for start in range(len(faces)):
+        if start in visited:
+            continue
+        component = []
+        stack = [start]
+        visited.add(start)
+        while stack:
+            i = stack.pop()
+            component.append(i)
+            a, b, c = faces[i]
+            for other in (edges[b, a], edges[c, b], edges[a, c]):
+                if other not in visited:
+                    visited.add(other)
+                    stack.append(other)
+        volume6 = float(face_volume6[component].sum())
+        if not np.isfinite(volume6) or volume6 <= 0.0:
+            raise ValueError(f"{name}: неположительный или некорректный объём оболочки {shells + 1}")
+        total_volume6 += volume6
+        shells += 1
+
+    # Парность рёбер не исключает касание двух оболочек в одной вершине.
+    seen = set()
+    for a, b, c in faces:
+        for u, v in ((a, b), (b, c), (c, a)):
+            if (u, v) not in edges:
+                continue
+            if u in seen:
+                raise ValueError(f"{name}: несколько несвязных вееров в вершине {u}")
+            seen.add(u)
+            while (u, v) in edges:
+                face = faces[edges.pop((u, v))]
+                v = face[(face.index(v) + 1) % 3]
+    return shells, total_volume6 / 6.0
+
+
 def validate_stl(path: Path, expected_bodies: Optional[int] = None) -> Dict[str, object]:
     """
     Читает записанный бинарный STL обратно с диска и проверяет:
       - корректность размера файла;
       - отсутствие NaN / Inf и вырожденных треугольников;
       - строгую замкнутость (watertight / 2-manifold edge pairing) и согласованность нормалей;
-      - положительный объём (нормали строго наружу) и массу в PLA+/ABS;
-      - габариты bounding box в мм и попадание в безопасную зону FB Ghost 6 + Zohan;
+      - число оболочек, их знаковые объёмы и расчётную массу сплошного PLA;
+      - габариты в мм и расчётную зону FB Ghost 6 + Zohan без поворота;
       - перекрёстную проверку через trimesh (если установлен).
     """
     raw = path.read_bytes()
-    n_tris = struct.unpack("<I", raw[80:84])[0]
+    if len(raw) < 84:
+        raise ValueError(f"{path.name}: отсутствует заголовок STL")
+    n_tris = struct.unpack_from("<I", raw, 80)[0]
+    if n_tris == 0:
+        raise ValueError(f"{path.name}: пустой STL")
     expected_size = 84 + n_tris * 50
     if len(raw) != expected_size:
         raise AssertionError(f"{path.name}: неверный размер STL ({len(raw)} vs {expected_size})")
@@ -702,10 +753,12 @@ def validate_stl(path: Path, expected_bodies: Optional[int] = None) -> Dict[str,
     if min_area <= 1e-7:
         raise AssertionError(f"{path.name}: вырожденные треугольники (min_area={min_area})")
 
-    # Объём (знаковый, > 0 означает строго наружные нормали)
-    signed_vol = float(np.sum(np.einsum("ij,ij->i", tris[:, 0], np.cross(tris[:, 1], tris[:, 2]))) / 6.0)
-    if signed_vol <= 0.0:
-        raise AssertionError(f"{path.name}: неположительный объём ({signed_vol:.3f} мм³) — инвертированы нормали!")
+    tri_normals = cross / (2.0 * areas[:, None])
+    if not np.allclose(rec["normal"], tri_normals, atol=1e-3, rtol=0.0):
+        raise ValueError(f"{path.name}: нормали STL не совпадают с обходом граней")
+    bodies, signed_vol = _check_shells(tris, path.name)
+    if expected_bodies is not None and bodies != expected_bodies:
+        raise ValueError(f"{path.name}: ожидалось оболочек={expected_bodies}, получено={bodies}")
 
     # Габариты
     pts = tris.reshape(-1, 3)
@@ -713,33 +766,20 @@ def validate_stl(path: Path, expected_bodies: Optional[int] = None) -> Dict[str,
     bmax = pts.max(axis=0)
     extents = bmax - bmin
 
-    # Проверка попадания в безопасную зону FB Ghost 6 + Zohan
-    fits_fbg6 = bool(
-        extents[0] <= FBG6_SAFE_BOX_MM[0]
-        and extents[1] <= FBG6_SAFE_BOX_MM[1]
-        and extents[2] <= FBG6_SAFE_BOX_MM[2]
-    )
-    if not fits_fbg6:
-        raise AssertionError(f"{path.name}: габариты {extents} выходят за зону FB6 {FBG6_SAFE_BOX_MM}!")
+    if abs(bmin[2]) > BED_EPS_MM:
+        raise ValueError(f"{path.name}: основание вне Z=0 ({bmin[2]} мм)")
+    fits_fbg6 = bool(np.all(extents <= np.asarray(FBG6_SAFE_BOX_MM) + BED_EPS_MM))
+    profiles = {}
+    for brim in BRIMS_MM:
+        xy = extents[:2] / SHRINKAGE_XY + 2 * (brim + BRIM_GAP_MM)
+        remaining = FBG6_SAFE_BOX_MM[:2] - xy
+        profiles[brim] = {
+            "xy_mm": tuple(map(float, xy)),
+            "remaining_xy_mm": tuple(map(float, remaining)),
+            "fits": bool(np.all(remaining >= -BED_EPS_MM) and extents[2] <= FBG6_SAFE_BOX_MM[2] + BED_EPS_MM),
+        }
 
-    # Проверка замкнутости по направленным полурёбрам (с округлением к 1e-4 мм под float32 STL)
-    qpts = np.round(tris * 10000.0).astype(np.int64)
-    edge_counts: Dict[Tuple[Tuple[int, ...], Tuple[int, ...]], int] = {}
-    for tri in qpts:
-        for a, b in ((0, 1), (1, 2), (2, 0)):
-            u = (int(tri[a, 0]), int(tri[a, 1]), int(tri[a, 2]))
-            v = (int(tri[b, 0]), int(tri[b, 1]), int(tri[b, 2]))
-            edge_counts[(u, v)] = edge_counts.get((u, v), 0) + 1
-
-    bad_edges = 0
-    for (u, v), cnt in edge_counts.items():
-        if cnt != 1 or edge_counts.get((v, u), 0) != 1:
-            bad_edges += 1
-    if bad_edges != 0:
-        raise AssertionError(f"{path.name}: не замкнут! Непарных/неманифолдных полурёбер: {bad_edges}")
-
-    # Проверка отсутствия перевёрнутых горизонтальных граней на верхних полках (например, Z = 18.0 стапеля)
-    tri_normals = cross / np.where((2.0 * areas)[:, None] > 1e-12, (2.0 * areas)[:, None], 1.0)
+    # Отдельная проверка ориентации полок стапеля.
     if path.name == "gt33_bench_test_stand.stl":
         on_z18 = np.all(np.abs(tris[:, :, 2] - 18.0) < 1e-3, axis=1)
         inverted_z18 = int(np.sum(on_z18 & (tri_normals[:, 2] < -0.5)))
@@ -749,8 +789,7 @@ def validate_stl(path: Path, expected_bodies: Optional[int] = None) -> Dict[str,
     # Перекрёстная проверка через trimesh (если доступен)
     tm_watertight = None
     tm_winding = None
-    tm_bodies = None
-    try:
+    if find_spec("trimesh") is not None:
         import trimesh
         tm = trimesh.load_mesh(str(path), force="mesh")
         tm_watertight = bool(tm.is_watertight)
@@ -760,12 +799,8 @@ def validate_stl(path: Path, expected_bodies: Optional[int] = None) -> Dict[str,
             raise AssertionError(
                 f"{path.name}: trimesh validation failed (watertight={tm_watertight}, winding={tm_winding})"
             )
-        if expected_bodies is not None and tm_bodies != expected_bodies:
-            raise AssertionError(
-                f"{path.name}: ожидалось тел={expected_bodies}, получено={tm_bodies} (возможно, замкнутая полость)"
-            )
-    except ImportError:
-        pass
+        if tm_bodies != bodies:
+            raise ValueError(f"{path.name}: trimesh насчитал {tm_bodies} оболочек вместо {bodies}")
 
     return {
         "file": path.name,
@@ -778,19 +813,21 @@ def validate_stl(path: Path, expected_bodies: Optional[int] = None) -> Dict[str,
         "watertight": True,
         "trimesh_watertight": tm_watertight,
         "trimesh_winding": tm_winding,
-        "bodies": tm_bodies,
+        "bodies": bodies,
         "fits_fbg6": fits_fbg6,
+        "brim_profiles": profiles,
     }
 
 
 def main() -> int:
-    repo_root = Path(__file__).resolve().parent.parent
-    parser = argparse.ArgumentParser(description="Generate GT3.3 PRO calibration & starter STL kit.")
+    script_dir = Path(__file__).resolve().parent
+    default_dir = script_dir if script_dir.name == "stl" else script_dir.parent / "stl" / "calibration"
+    parser = argparse.ArgumentParser(description="Стартовые STL прототипа GT3.3 PRO.")
     parser.add_argument(
         "--out-dir",
         type=Path,
-        default=repo_root / "stl" / "calibration",
-        help="Output directory for calibration STL files (default: <repo>/stl/calibration)",
+        default=default_dir,
+        help=f"Каталог для STL (по умолчанию: {default_dir})",
     )
     args = parser.parse_args()
     out_dir = args.out_dir.resolve()
@@ -804,23 +841,32 @@ def main() -> int:
         ("gt33_bench_test_stand.stl", make_bench_test_stand(), "GT3.3 Dual-Mode Bench Test Stand BCM MOD3", 1),
     ]
 
-    print(f"Generating starter STL kit into: {out_dir}")
+    print(f"Стартовые STL: {out_dir}")
+    print(f"ASSUMED: окно {FBG6_SAFE_BOX_MM} мм, XY / {SHRINKAGE_XY}, зазор брима {BRIM_GAP_MM} мм.")
+    print("Оценка на отдельном столе по полной проекции при 0°, без поддержек и дополнительных контуров.")
+    fit_all = True
     print("-" * 105)
     for filename, mesh, header, exp_bodies in targets:
         stl_path = out_dir / filename
         write_binary_stl(stl_path, mesh, header)
         info = validate_stl(stl_path, expected_bodies=exp_bodies)
         ex, ey, ez = info["extents_mm"]
+        fit_all &= info["fits_fbg6"]
         print(
-            f"[OK] {info['file']:<38} | tris={info['triangles']:>6} | "
-            f"bbox={ex:6.2f} x {ey:6.2f} x {ez:6.2f} mm | "
-            f"vol={info['volume_cm3']:6.2f} cm3 | bodies={info['bodies']} | "
-            f"watertight={info['trimesh_watertight']} | winding={info['trimesh_winding']}"
+            f"CALCULATED: {info['file']} | граней={info['triangles']} | "
+            f"{ex:.2f} × {ey:.2f} × {ez:.2f} мм | объём={info['volume_cm3']:.2f} см³ | "
+            f"оболочек={info['bodies']} | STL: {'в окне' if info['fits_fbg6'] else 'вне окна'} | "
+            f"trimesh: {'не установлен' if info['trimesh_watertight'] is None else 'замкнуто, обход согласован'}"
         )
+        for brim, profile in info["brim_profiles"].items():
+            x, y = profile["xy_mm"]
+            print(f"  Брим {brim} мм: {x:.2f} × {y:.2f} мм — {'в окне' if profile['fits'] else 'вне окна'}")
     print("-" * 105)
-    print("All STL files validated successfully (100% watertight, outward normals, fits FB Ghost 6 + Zohan).")
-    return 0
+    print("UNVERIFIED: посадки, совместимость и траектории печати. Сверьте с деталями и слайсером.")
+    return 0 if fit_all else 1
 
 
 if __name__ == "__main__":
+    if not sys.stdout.isatty():
+        sys.stdout.reconfigure(encoding="utf-8")
     sys.exit(main())

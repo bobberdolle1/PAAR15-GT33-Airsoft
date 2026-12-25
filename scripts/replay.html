@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PAAR15 • GT3.3 — лаборатория цикла</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090e14;
+      --bg2: #101923;
+      --edge: #283645;
+      --low: #9db0c3;
+      --cyan: #51e6ce;
+      --orange: #ffbd66;
+      --fg: #eef6ff;
+      --mono: "Cascadia Mono", Consolas, monospace;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 63% 0, #162635 0, transparent 58%), var(--bg);
+      color: var(--fg);
+      font:
+        15px/1.5 "Segoe UI",
+        system-ui,
+        sans-serif;
+      min-height: 100vh;
+    }
+    main {
+      max-width: 1230px;
+      padding: 24px 4%;
+      margin: auto;
+    }
+    header,
+    .row,
+    .play,
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    header {
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+    .wordmark {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 800;
+      font-size: 23px;
+      letter-spacing: -0.7px;
+    }
+    .mark {
+      width: 37px;
+      height: 24px;
+      transform: skew(-22deg);
+      background: repeating-linear-gradient(90deg, var(--cyan) 0 9px, transparent 9px 13px);
+    }
+    small,
+    .tiny,
+    label,
+    .unit {
+      color: var(--low);
+      font: 12px var(--mono);
+      letter-spacing: 0.6px;
+    }
+    .tiny,
+    label {
+      text-transform: uppercase;
+    }
+    .tag {
+      color: var(--orange);
+      border-left: 2px solid;
+      padding-left: 12px;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 47px);
+      letter-spacing: -1.6px;
+      line-height: 1.04;
+      margin: 8px 0 18px;
+      font-weight: 650;
+    }
+    p {
+      margin: 5px 0;
+      color: var(--low);
+    }
+    .params,
+    .metrics,
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    label {
+      min-width: 0;
+    }
+    select,
+    button {
+      color: var(--fg);
+      font:
+        600 14px "Segoe UI",
+        sans-serif;
+      cursor: pointer;
+      background: #16222e;
+      border: 1px solid #344558;
+      border-radius: 6px;
+      min-height: 39px;
+      padding: 6px 12px;
+    }
+    button:hover,
+    select:hover {
+      border-color: var(--cyan);
+    }
+    :focus-visible {
+      outline: 2px solid var(--orange);
+      outline-offset: 3px;
+    }
+    label select {
+      margin-top: 7px;
+      display: block;
+      width: 100%;
+      text-overflow: ellipsis;
+    }
+    section {
+      margin-top: 18px;
+      border: 1px solid var(--edge);
+      background: #0d151f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .metrics {
+      padding: 18px 22px 14px;
+      background: linear-gradient(100deg, #13232f, #101822);
+      border-bottom: 1px solid var(--edge);
+    }
+    .val {
+      display: block;
+      font: 600 clamp(21px, 3vw, 34px)/1.35 var(--mono);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -1px;
+    }
+    .cyan {
+      color: var(--cyan);
+    }
+    .amber {
+      color: var(--orange);
+    }
+    .stage {
+      position: relative;
+      background-image:
+        linear-gradient(#24314050 1px, transparent 1px),
+        linear-gradient(90deg, #24314050 1px, transparent 1px);
+      background-size: 27px 27px;
+      background-position: center;
+      border-bottom: 1px solid var(--edge);
+    }
+    .stage svg {
+      width: 100%;
+      display: block;
+    }
+    .stage text {
+      font: 13px var(--mono);
+      fill: #acbcd0;
+    }
+    .topline {
+      padding: 14px 20px;
+      justify-content: space-between;
+    }
+    .phase {
+      font: 600 13px var(--mono);
+      color: var(--cyan);
+    }
+    .play {
+      background: var(--bg2);
+      padding: 13px 20px;
+      gap: 12px;
+    }
+    .primary {
+      color: #07141a;
+      background: var(--cyan);
+      border-color: transparent;
+      min-width: 110px;
+    }
+    .primary:hover {
+      background: #94ffef;
+    }
+    input[type="range"] {
+      accent-color: var(--cyan);
+      flex: 1;
+      min-width: 100px;
+      cursor: pointer;
+      height: 22px;
+    }
+    .time {
+      font: 13px var(--mono);
+      color: var(--fg);
+    }
+    .legend {
+      padding: 16px 21px 0;
+      font: 13px var(--mono);
+    }
+    .legend span:before {
+      content: "";
+      display: inline-block;
+      width: 19px;
+      border-top: 3px solid;
+      margin: 0 6px 3px 0;
+    }
+    .legend label {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      text-transform: none;
+    }
+    input {
+      accent-color: var(--cyan);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 218px;
+      cursor: crosshair;
+      touch-action: pan-y;
+    }
+    .summary {
+      padding: 12px 20px;
+      border-top: 1px solid var(--edge);
+      display: flex;
+      justify-content: space-between;
+      gap: 9px;
+      flex-wrap: wrap;
+      font: 13px/1.5 var(--mono);
+    }
+    .cards {
+      grid-template-columns: 1fr 1fr 1fr;
+      margin: 14px 0;
+    }
+    article {
+      padding: 17px 19px;
+      background: var(--bg2);
+      border: 1px solid var(--edge);
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    h2 {
+      font-size: 20px;
+      letter-spacing: -0.4px;
+      margin: 6px 0;
+    }
+    details {
+      border-top: 1px solid var(--edge);
+      padding: 15px 3px;
+    }
+    summary {
+      cursor: pointer;
+      color: var(--low);
+      font-weight: 600;
+    }
+    details p {
+      max-width: 90ch;
+    }
+    .scroll {
+      overflow: auto;
+    }
+    table {
+      width: 100%;
+      font-size: 14px;
+      border-collapse: collapse;
+      white-space: nowrap;
+      margin-top: 12px;
+    }
+    th,
+    td {
+      text-align: left;
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--edge);
+    }
+    td {
+      font: 13px var(--mono);
+    }
+    .foot {
+      font: 12px var(--mono);
+      color: var(--low);
+      padding: 15px 0 25px;
+    }
+    @media (max-width: 740px) {
+      main {
+        padding: 16px 3%;
+      }
+      .params,
+      .metrics {
+        grid-template-columns: 1fr 1fr;
+      }
+      .metrics {
+        padding: 12px 15px;
+      }
+      .cards {
+        grid-template-columns: 1fr;
+      }
+      .topline,
+      .play,
+      .legend,
+      .summary {
+        padding: 12px 10px;
+      }
+      .topline,
+      .legend {
+        gap: 7px;
+      }
+      .legend label {
+        margin-left: 0;
+      }
+      .play {
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        gap: 8px;
+      }
+      .play input {
+        grid-column: 1 / 3;
+        grid-row: 2;
+        min-width: 0;
+      }
+      .time {
+        grid-area: 2 / 3;
+        text-align: right;
+      }
+      .wordmark {
+        font-size: 20px;
+      }
+      header {
+        gap: 8px;
+      }
+      .stage text {
+        font-size: 20px;
+      }
+      .play button,
+      .play select {
+        padding: 6px 9px;
+      }
+      .primary {
+        min-width: 0;
+      }
+      .time,
+      small,
+      .tiny,
+      label {
+        font-size: 11px;
+      }
+      canvas {
+        height: 190px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div class="wordmark"><span class="mark"></span> PAAR15 <small>GT3.3 / REV 02.1</small></div>
+      <div class="tiny tag" id="status"></div>
+    </header>
+    <div class="tiny cyan">01 &nbsp; / &nbsp; Численная модель &nbsp; • &nbsp; <span id="count"></span></div>
+    <h1>Один цикл в деталях</h1>
+    <div class="params">
+      <label>Сценарий<select id="scene"></select></label><label>Пружина<select id="spring"></select></label>
+      <label>Цилиндр<select id="cylinder"></select></label
+      ><label>Масса шара<select id="mass"></select></label>
+    </div>
+    <section>
+      <div class="metrics">
+        <div><small>Давление · бар абс.</small><span class="val amber" id="pressure"></span></div>
+        <div><small>Скорость · м/с</small><span class="val cyan" id="velocity"></span></div>
+        <div><small>Ход поршня · мм</small><span class="val" id="pistonVal"></span></div>
+        <div><small>Путь шара · мм</small><span class="val" id="dist"></span></div>
+      </div>
+      <div class="stage">
+        <div class="row topline">
+          <span class="phase" id="phase"></span><span class="tiny">Схема 1D / не в масштабе</span>
+        </div>
+        <svg
+          viewBox="0 0 1080 152"
+          role="img"
+          aria-label="Разрез цилиндра: положение поршня и шара по данным симуляции"
+        >
+          <defs>
+            <linearGradient id="steel" x2="0" y2="1">
+              <stop stop-color="#aac3d5" />
+              <stop offset=".17" stop-color="#465f76" />
+              <stop offset=".5" stop-color="#263949" />
+              <stop offset="1" stop-color="#60788c" />
+            </linearGradient>
+            <linearGradient id="gas">
+              <stop stop-color="#ff993c" />
+              <stop offset="1" stop-color="#ffc185" stop-opacity=".32" />
+            </linearGradient>
+            <linearGradient id="trail">
+              <stop stop-color="#51e6ce" stop-opacity="0" />
+              <stop offset="1" stop-color="#51e6ce" stop-opacity=".65" />
+            </linearGradient>
+            <radialGradient id="ball" cx="33%" cy="28%" r="78%">
+              <stop stop-color="#fff" />
+              <stop offset=".6" stop-color="#68f5db" />
+              <stop offset="1" stop-color="#14a18c" />
+            </radialGradient>
+            <pattern
+              id="hatch"
+              width="7"
+              height="7"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(40)"
+            >
+              <rect width="3" height="7" fill="#d4e5f4" opacity=".26" />
+            </pattern>
+            <pattern id="ruler" width="26" height="10" patternUnits="userSpaceOnUse">
+              <path d="M1 0v9m13-9v5" stroke="#5d7186" />
+            </pattern>
+          </defs>
+          <path
+            fill="url(#steel)"
+            d="M30 22h384l11 9v20h42v8h583v9H399V33H30zm0 107h384l11-9v-20h42v-8h583v-9H399v35H30z"
+          />
+          <path d="M30 33H399V118H30zM400 68h650v15H400z" fill="#070d13" />
+          <rect x="34" y="23" width="361" height="9" fill="url(#hatch)" />
+          <rect x="34" y="119" width="361" height="9" fill="url(#hatch)" />
+          <rect id="gasFill" x="65" y="34" width="333" height="83" fill="url(#gas)" />
+          <path id="coil" stroke="#829cb4" fill="none" stroke-width="3" />
+          <g id="piston">
+            <rect x="-41" y="46" width="30" height="59" rx="3" fill="url(#steel)" />
+            <rect x="-23" y="34" width="23" height="83" rx="3" fill="url(#steel)" />
+            <rect x="-13" y="33" width="6" height="85" fill="#ffb34e" />
+          </g>
+          <path d="M398 68h42v15h-42" fill="#f2a04b" opacity=".4" />
+          <rect id="tail" y="70" height="11" fill="url(#trail)" />
+          <circle id="bb" cy="75.5" r="7.6" fill="url(#ball)" />
+          <rect x="444" y="99" width="606" height="10" fill="url(#ruler)" />
+          <text x="444" y="132">0</text>
+          <text x="1050" y="132" id="travel" text-anchor="end"></text>
+        </svg>
+      </div>
+      <div class="play">
+        <button class="primary" id="play">Пуск</button><button id="reset" aria-label="К началу">Сброс</button>
+        <input id="seek" type="range" min="0" max="10000" step="1" value="0" aria-label="Положение в цикле" />
+        <span class="time" id="time"></span
+        ><select id="speed" aria-label="Скорость воспроизведения">
+          <option value="0.5">×0.5</option>
+          <option value="1" selected>×1</option>
+          <option value="2">×2</option>
+        </select>
+      </div>
+      <div class="legend">
+        <span class="amber">бар</span><span class="cyan">м/с</span
+        ><label><input id="compare" type="checkbox" checked /> <b id="compareName"></b></label>
+      </div>
+      <canvas
+        id="plot"
+        aria-label="Графики давления и скорости по времени. Нажмите для перехода к моменту цикла."
+      ></canvas>
+      <div class="summary"><span id="end"></span><span id="limit"></span></div>
+    </section>
+    <div class="cards">
+      <article>
+        <div class="tiny">02 / Эталонная CAD</div>
+        <h2 id="cad"></h2>
+        <p id="match"></p>
+      </article>
+      <article>
+        <div class="tiny">03 / Тайминг · допущения</div>
+        <h2 id="timing"></h2>
+        <p id="hyp"></p>
+      </article>
+      <article>
+        <div class="tiny">04 / Статика · не МКЭ</div>
+        <h2 id="sf"></h2>
+        <p id="strength"></p>
+      </article>
+    </div>
+    <details>
+      <summary>Хронограф — отдельный Arcturus PDW</summary>
+      <p>
+        Исторические значения и границы диапазонов. Менялись комплектация, состояние и условия. Это не оценка
+        точности для GT3.3.
+      </p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Этап</th>
+              <th>Пружина</th>
+              <th>г</th>
+              <th>Хрон, м/с</th>
+              <th>Модель, м/с</th>
+            </tr>
+          </thead>
+          <tbody id="pdw"></tbody>
+        </table>
+      </div>
+    </details>
+    <details>
+      <summary>Метод, ограничения и управление</summary>
+      <p>
+        Полунеявный Эйлер, 1 мкс. Кадры через 20 мкс и на выходе, между ними линейная интерполяция. Масштаб
+        времени ×1 — 1 мс модели за секунду. Пунктир — второй цилиндр при прочих равных; обе кривые
+        заканчиваются в момент выхода своего шара.
+      </p>
+      <p>
+        Порог энергии — верхняя граница выбранного сценария, а не допуск на игру. Отдельно проверяйте правила
+        площадки и показания хронографа. Нагрузка на задник, работоспособность и ресурс прототипа не
+        установлены.
+      </p>
+      <p>
+        Пробел — запуск и пауза. Щелчок по графику или ползунок — выбор времени. Стрелки на ползунке — точная
+        перемотка.
+      </p>
+    </details>
+    <div class="foot">
+      PAAR15 × GT3.3 &nbsp; / &nbsp; CALCULATED &nbsp; • &nbsp; физический прототип не проверен
+    </div>
+  </main>
+  <script id="results" type="application/json">
+    "RESULT_DATA"
+  </script>
+  <script>
+    "use strict";
+    const data = JSON.parse(document.getElementById("results").textContent);
+    const $ = (id) => document.getElementById(id),
+      text = (id, s) => ($(id).textContent = s);
+    const ball = data.ballistics,
+      kin = data.kinematics_3d,
+      matrix = ball.matrix;
+    const num = (n, d = 2) => n.toFixed(d).replace(".", ","),
+      signed = (n) => (n > 0 ? "+" : "") + num(n);
+    const scene = $("scene"),
+      spring = $("spring"),
+      cylinder = $("cylinder"),
+      mass = $("mass");
+    const names = {
+      Forest_M4_363mm: "M4 · 363 мм",
+      DMR_430mm: "DMR · 430 мм",
+      DMR_455mm: "DMR · 455 мм",
+      Stock_M115_120: "Stock M115–120",
+      SHS_M130: "SHS M130",
+      Stock_20mm: "Порт · 20 мм",
+      Type0_54mm: "Type 0 · 54 мм",
+    };
+    function options(el, keys, preferred) {
+      const old = el.value || preferred;
+      el.replaceChildren(...keys.map((k) => new Option(names[k] || k.replace("g", " г"), k)));
+      if (keys.includes(old)) el.value = old;
+    }
+    text("status", data.assessment.status + "  /  Прототип");
+    text("count", ball.replay.length + " сценариев");
+    text("cad", kin.cad_status + " · " + (kin.collision_zero_count || "нет матрицы"));
+    text(
+      "match",
+      `STL: ${kin.mesh_status} · SHA-256: ${kin.assembly_match}. ` +
+        (kin.reason || "Выбранные пары. Реальные посадки не проверены."),
+    );
+    const loads = data.structural_mechanics.load_cases;
+    if (loads.length) {
+      const critical = loads.reduce((a, b) => (a.min_sf < b.min_sf ? a : b));
+      text("sf", `SF ${num(critical.min_sf, 3)} при ${critical.load_N} Н`);
+      text("strength", `${critical.governing_mode}. ` + (critical.below_unity
+        ? "Расчётный предел превышен."
+        : "Сплошной ABS, условная опора. Не испытание на удар."));
+    } else {
+      text("sf", "SKIP");
+      text("strength", "Нет проверенных сечений крепления.");
+    }
+    for (const r of ball.pdw_comparison) {
+      const row = $("pdw").insertRow();
+      for (const s of [r.stage, r.spring, r.bb_g, r.measured_ms.join(" / "), r.model_ms])
+        row.insertCell().textContent = s;
+    }
+    const plot = $("plot"),
+      ctx = plot.getContext("2d");
+    let run,
+      other,
+      metrics,
+      now = 0,
+      duration = 0,
+      frame = 0,
+      last = 0,
+      axisEnd = 0;
+    function refresh(initial = false) {
+      const config = matrix[scene.value];
+      options(spring, Object.keys(config));
+      const cyls = config[spring.value];
+      options(cylinder, Object.keys(cyls), "Type0_54mm");
+      options(mass, Object.keys(cyls[cylinder.value]), "0.28g");
+      const runs = ball.replay.filter(
+        (r) => r.scenario === scene.value && r.spring === spring.value && r.bb_g === parseFloat(mass.value),
+      );
+      run = runs.find((r) => r.cylinder === cylinder.value);
+      other = runs.find((r) => r !== run);
+      metrics = cyls[cylinder.value][mass.value];
+      const timing = ball.timing[spring.value],
+        [a, b] = timing.cases;
+      text("timing", `${signed(a.margin_ms)} / ${signed(b.margin_ms)} мс`);
+      text(
+        "hyp",
+        `Окно ${num(timing.window_ms)} мс. Возврат: ${num(a.return_ms)} или ${num(b.return_ms)} мс. Это не замер.`,
+      );
+      text("travel", run.travel_mm + " мм");
+      text("compareName", "Сравнить: " + names[other.cylinder]);
+      text("end", `На выходе: ${num(metrics.energy_J, 4)} Дж  /  ${num(metrics.velocity_ms)} м/с`);
+      text(
+        "limit",
+        `Верхняя граница ${num(metrics.scenario_ceiling_J)} Дж` +
+          (metrics.above_scenario_ceiling ? " · ПРЕВЫШЕНА" : ""),
+      );
+      $("limit").className = metrics.above_scenario_ceiling ? "amber" : "";
+      pause();
+      const fraction = initial ? 0.72 : now / duration;
+      duration = metrics.t_exit_ms;
+      draw(duration * fraction);
+    }
+    function sample(points, t) {
+      let lo = 0,
+        hi = points.length - 1;
+      while (hi - lo > 1) {
+        let mid = (lo + hi) >> 1;
+        if (points[mid][0] <= t) lo = mid;
+        else hi = mid;
+      }
+      const a = points[lo],
+        b = points[hi],
+        f = (t - a[0]) / (b[0] - a[0]);
+      return a.map((v, i) => v + (b[i] - v) * f);
+    }
+    function renderPlot(p, v) {
+      const w = plot.clientWidth,
+        h = plot.clientHeight,
+        dpr = window.devicePixelRatio || 1;
+      if (plot.width !== Math.round(w * dpr) || plot.height !== Math.round(h * dpr)) {
+        plot.width = Math.round(w * dpr);
+        plot.height = Math.round(h * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      const compare = $("compare").checked,
+        traces = compare ? [other, run] : [run];
+      axisEnd = compare ? Math.max(duration, other.points.at(-1)[0]) : duration;
+      const x = (t) => 42 + ((w - 90) * t) / axisEnd,
+        y = (f) => h - 34 - (h - 54) * f;
+      const peak =
+        Math.ceil(
+          Math.max(...traces.map((r) => matrix[r.scenario][r.spring][r.cylinder][mass.value].p_max_bar)) / 4,
+        ) * 4;
+      const vmax = Math.ceil(Math.max(...traces.map((r) => r.points.at(-1)[4])) / 40) * 40;
+      ctx.font = "12px Consolas, monospace";
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        let yy = y(i / 4),
+          xx = x((axisEnd * i) / 4);
+        ctx.strokeStyle = "#253445";
+        ctx.beginPath();
+        ctx.moveTo(x(0), yy);
+        ctx.lineTo(x(axisEnd), yy);
+        ctx.moveTo(xx, y(0));
+        ctx.lineTo(xx, y(1));
+        ctx.stroke();
+        ctx.fillStyle = "#ffbd66";
+        ctx.textAlign = "right";
+        ctx.fillText((peak * i) / 4, 32, yy + 4);
+        ctx.fillStyle = "#51e6ce";
+        ctx.textAlign = "left";
+        ctx.fillText((vmax * i) / 4, w - 38, yy + 4);
+        ctx.fillStyle = "#a5b6cb";
+        ctx.textAlign = "center";
+        ctx.fillText(num((axisEnd * i) / 4, 1) + (i === 4 ? " мс" : ""), xx, h - 11);
+      }
+      for (const r of traces) {
+        ctx.globalAlpha = r === run ? 1 : 0.52;
+        ctx.setLineDash(r === run ? [] : [4, 5]);
+        ctx.lineWidth = r === run ? 2.5 : 1.6;
+        for (const [index, max, color] of [
+          [2, peak, "#ffbd66"],
+          [4, vmax, "#51e6ce"],
+        ]) {
+          ctx.beginPath();
+          ctx.strokeStyle = color;
+          for (const row of r.points) ctx.lineTo(x(row[0]), y(row[index] / max));
+          ctx.stroke();
+        }
+      }
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.strokeStyle = "#b9ccdf";
+      ctx.moveTo(x(now), y(1));
+      ctx.lineTo(x(now), y(0));
+      ctx.stroke();
+      for (const [f, color] of [
+        [p / peak, "#ffbd66"],
+        [v / vmax, "#51e6ce"],
+      ]) {
+        ctx.beginPath();
+        ctx.arc(x(now), y(f), 4.5, 0, 2 * Math.PI);
+        ctx.fillStyle = color;
+        ctx.fill();
+      }
+    }
+    function draw(t) {
+      now = Math.max(0, Math.min(t, duration));
+      const [, x, p, y, v] = sample(run.points, now);
+      text("pressure", num(p));
+      text("velocity", num(v, 1));
+      text("pistonVal", num(x, 1));
+      text("dist", num(y, 1));
+      text("time", `${num(now, 3)} / ${num(duration, 3)} мс`);
+      text(
+        "phase",
+        now >= duration
+          ? "04  /  Выход"
+          : now >= metrics.t_bb_start_ms
+            ? "03  /  Движение шара"
+            : now >= metrics.t_seal_ms
+              ? "02  /  Сжатие"
+              : "01  /  Свободный ход",
+      );
+      $("seek").value = (10000 * now) / duration;
+      const px = 87 + (310 * x) / ball.stroke_mm,
+        bx = 444 + (606 * y) / run.travel_mm;
+      $("piston").setAttribute("transform", `translate(${px} 0)`);
+      $("gasFill").setAttribute("x", px);
+      $("gasFill").setAttribute("width", Math.max(0, 398 - px));
+      $("gasFill").setAttribute("opacity", Math.min(0.95, p / 9));
+      let path = "M30 75";
+      for (let i = 1; i <= 26; i++) path += ` L${30 + ((px - 67) * i) / 26} ${i % 2 ? 53 : 97}`;
+      $("coil").setAttribute("d", path);
+      $("bb").setAttribute("cx", bx);
+      const len = Math.min(bx - 444, 1.3 * v);
+      $("tail").setAttribute("x", bx - len);
+      $("tail").setAttribute("width", len);
+      renderPlot(p, v);
+    }
+    function pause() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      text("play", "Пуск");
+    }
+    function tick(t) {
+      const delta = (t - last) / 1000;
+      last = t;
+      draw(now + delta * Number($("speed").value));
+      if (now >= duration) pause();
+      else frame = requestAnimationFrame(tick);
+    }
+    function toggle() {
+      if (frame) {
+        pause();
+        return;
+      }
+      if (now >= duration) draw(0);
+      last = performance.now();
+      text("play", "Пауза");
+      frame = requestAnimationFrame(tick);
+    }
+    $("play").onclick = toggle;
+    $("reset").onclick = () => {
+      pause();
+      draw(0);
+    };
+    $("seek").oninput = (e) => {
+      pause();
+      draw((duration * e.target.value) / 10000);
+    };
+    plot.onclick = (e) => {
+      pause();
+      draw((axisEnd * (e.offsetX - 42)) / (plot.clientWidth - 90));
+    };
+    $("compare").onchange = () => draw(now);
+    for (const el of [scene, spring, cylinder, mass]) el.onchange = () => refresh();
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && e.target === document.body) {
+        e.preventDefault();
+        toggle();
+      }
+    });
+    window.addEventListener("resize", () => draw(now));
+    options(scene, Object.keys(matrix));
+    refresh(true);
+  </script>
+</html>

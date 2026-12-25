@@ -15,6 +15,8 @@ renders_tmp/
 
 # Local third-party source CAD archives (download from upstream Thingiverse/GrabCAD; do not commit)
 sources/
+# Assembly previews embed third-party reference geometry, generated locally.
+stl/body/paar15_gt33_assembly_preview.glb
 *.zip
 *.7z
 *.rar
