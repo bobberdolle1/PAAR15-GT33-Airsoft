@@ -74,7 +74,7 @@ def _installation(parts, shell):
         result["split_upper"] = _route(parts, [TOP], [LOWER, BOTTOM],
                                         [(0, -10, 62), (0, -10, 0), ZERO], 1)
     result["slide_upper"] = _route(parts, [UPPER, HOP, "barrel_mount_shifted"],
-                                    [LOWER, "gt33_nose_bushing_15to12", *shell], [(0, -202, 0), ZERO], 1)
+                                    [LOWER, "gt33_nose_bushing_15to12", *shell], [(0, -cad.UPPER_SLIDE_MM, 0), ZERO], 1)
     result["rear_pin"] = _route(parts, [REAR], [LOWER, UPPER, *shell], [(-40, 0, 0), ZERO], 1)
     result["front_pin"] = _route(parts, [FRONT], [LOWER, UPPER, HOP, *shell], [(-40, 0, 0), ZERO], 1)
     return result
@@ -85,7 +85,7 @@ def _coupon_trials(parts, shell):
     return {
         "mid_lower": _route(parts, [mid], shell, [(0, 0, -70), ZERO]),
         "mid_upper": _route(parts, [band], shell + [mid], [(0, 80, 0), ZERO]),
-        # Same band as a loose gauge, moving past the left shoulder toward the nose.
+        # Same band as a loose gauge, moving past the side lug toward the nose.
         "band_forward": _route(parts, [band], shell, [ZERO, (0, -66, 0)], 1),
         "rear_pair": _route(parts, [back, cap], shell, [(0, 42, 0), ZERO], 1),
         "frame": _route(parts, [frame], shell, [(0, 0, -78), ZERO]),
@@ -172,7 +172,13 @@ def _main():
             extra = ([], [REAR], [REAR, FRONT, HOP])[i - 1]
             configs[f"{name}/pair_{i}"] = {*shell, *pair, *extra}
         motion[name] = {"assembly": _installation(parts, shell), "coupons": _coupon_trials(parts, shell)}
-    data = {"status": "REVIEW", "scope": "Rigid envelopes, sampled paths only; no proof of actual fit, feeding or strength",
+    sweep = cad.ldx_lug_sweep(parts[TOP])
+    targets = {"upper_glb": parts[UPPER], "upper_stl": coupons._body(args.assembly_dir, "upper"),
+               "02_mid_upper": sections["02_mid_upper"], "04_rear_upper": sections["04_rear_upper"]}
+    data = {"status": "REVIEW", "scope": "Rigid envelopes, sampled paths except the LDX lug gauge; not physical fit or function",
+            "ldx_lug_sweep": {"travel_mm": cad.UPPER_SLIDE_MM, "target_gap_mm": cad.LDX_LUG_CLEARANCE_MM,
+                              "bounds_mm": np.round(sweep.bounding_box(), 6).tolist(),
+                              "contacts": {name: fit._measure(sweep, obj) for name, obj in targets.items()}},
             "input_sha256": inputs, "volume_threshold_mm3": cad.OVERLAP_TOL_MM3, "gap_cutoff_mm": fit._NEAR_MM,
             "static": fit._matrix(parts, configs), "motion": motion,
             "front_height": _height_trials(parts), "end_lengths": _length_trials(parts)}

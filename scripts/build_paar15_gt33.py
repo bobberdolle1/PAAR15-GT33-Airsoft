@@ -75,6 +75,8 @@ MC_ASM_OFFSET = (13.00, -35.30, -83.60)   # after Ry(+90 deg)
 MAG_RELEASE_STROKE_MM = 2.50              # second sample along +X, no sweep
 CATCH_TIP_X_MM = 9.50                    # floor of the reference recess: X=9.252
 REAR_SEAM_RELIEF_MM = 0.12               # local assembly allowance, not a printer tolerance
+UPPER_SLIDE_MM = 202.0
+LDX_LUG_CLEARANCE_MM = 0.40             # local clearance to the swept lug, not the whole shell
 
 # Rear pin hole alignment to real LDX.stp (stock PAAR15 was Y=170.01, Z=-22.58, Ø5.96; LDX is Y=170.45, Z=-22.05, Ø6.28)
 REAR_PIN_Y = 170.45
@@ -188,6 +190,15 @@ def cyl_x_man(radius: float, x0: float, x1: float, cy: float = 0.0, cz: float = 
 def cyl_z_man(radius: float, z0: float, z1: float, cx: float = 0.0, cy: float = 0.0, segs: int = 48) -> manifold3d.Manifold:
     c = manifold3d.Manifold.cylinder(z1 - z0, radius, radius, segs, False)
     return c.translate([cx, cy, z0])
+
+
+def ldx_lug_sweep(ldx_upper: manifold3d.Manifold) -> manifold3d.Manifold:
+    """Continuous envelope of the exposed LDX side lug in the upper's frame."""
+    # Isolate the boss near Y=74.8, excluding the adjacent screw at Y=69.5.
+    # The upper approaches from -Y: relative to it the lug travels from +Y to rest.
+    lug = ldx_upper ^ box_man(-12, -9.5, 73, 77, -19, -15.5)
+    x0, y0, z0, x1, y1, z1 = _require_solid(lug, "Боковой выступ LDX").bounding_box()
+    return box_man(x0, x1, y0, y1 + UPPER_SLIDE_MM, z0, z1)
 
 
 def relieve_rear_seam(upper: manifold3d.Manifold, lower: manifold3d.Manifold) -> manifold3d.Manifold:
@@ -530,14 +541,9 @@ def main() -> None:
         man_upper = man_upper - box_man(-12.5, 12.5, slot_y0, slot_y1, 29.85, 34.0)
 
     man_upper = relieve_rear_seam(man_upper, man_lower)
-    v_u0, bb_u0 = intersect_vol_bb(man_upper, man_ldx_u)
-    if v_u0 > OVERLAP_TOL_MM3 and bb_u0 is not None:
-        print(f"  Подрезка у окна: объём пересечения {v_u0:.6g} мм³")
-        man_upper = man_upper - box_man(
-            float(bb_u0[0, 0]) - 0.5, float(bb_u0[1, 0]) + 0.5,
-            float(bb_u0[0, 1]) - 0.5, float(bb_u0[1, 1]) + 0.5,
-            float(bb_u0[0, 2]) - 0.5, float(bb_u0[1, 2]) + 0.35,
-        )
+    slide_gauge = ldx_lug_sweep(man_ldx_u)
+    d = LDX_LUG_CLEARANCE_MM
+    man_upper -= slide_gauge.minkowski_sum(box_man(-d, d, -d, d, -d, d))
 
     # ------------------------------------------------------------------
     # 3. BUILD ELONGATED MAG CATCH (paar15_gt33_mag_catch.stl)
@@ -746,6 +752,9 @@ def main() -> None:
         check_overlap(pname, ma, mb)
 
     shell_volume = check_overlap("Lower / Upper", man_lower, man_upper)
+    slide_gap = slide_gauge.min_gap(man_upper, 1.0)
+    all_pass &= slide_gap >= LDX_LUG_CLEARANCE_MM - BED_EPS_MM
+    print(f"  Проход бокового выступа LDX: зазор {slide_gap:.4f} мм на ходе {UPPER_SLIDE_MM:g} мм")
 
     tm_rot_hop = man_to_tm(man_rot_hop)
     # Обе оси оцениваются независимо, в одной плоскости внутри общего диапазона Z.

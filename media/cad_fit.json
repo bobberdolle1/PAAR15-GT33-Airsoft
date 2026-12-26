@@ -1,7 +1,7 @@
 {
   "status": "REVIEW",
   "scope": "Static reference meshes, not physical fit or motion",
-  "glb_sha256": "aa9117e9c51fc2801fa6b7ade1b65d6df9f07931b8ac5c41339294e00895e08c",
+  "glb_sha256": "a2447267857b2d90d378ad4d24783632dfb68813fc4755c3aace431cdbcff9b9",
   "volume_threshold_mm3": 0.0001,
   "gap_cutoff_mm": 2.0,
   "sets": {

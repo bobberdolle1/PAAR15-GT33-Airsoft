@@ -1,12 +1,38 @@
 {
   "status": "REVIEW",
-  "scope": "Rigid envelopes, sampled paths only; no proof of actual fit, feeding or strength",
+  "scope": "Rigid envelopes, sampled paths except the LDX lug gauge; not physical fit or function",
+  "ldx_lug_sweep": {
+    "travel_mm": 202.0,
+    "target_gap_mm": 0.4,
+    "bounds_mm": [
+      -11.1,
+      73.809208,
+      -18.111637,
+      -9.5,
+      277.802227,
+      -16.119807
+    ],
+    "contacts": {
+      "upper_glb": {
+        "gap_mm": 0.399998
+      },
+      "upper_stl": {
+        "gap_mm": 0.399999
+      },
+      "02_mid_upper": {
+        "gap_mm": 0.399999
+      },
+      "04_rear_upper": {
+        "gap_mm": 0.399999
+      }
+    }
+  },
   "input_sha256": {
-    "paar15_gt33_assembly_preview.glb": "aa9117e9c51fc2801fa6b7ade1b65d6df9f07931b8ac5c41339294e00895e08c",
+    "paar15_gt33_assembly_preview.glb": "a2447267857b2d90d378ad4d24783632dfb68813fc4755c3aace431cdbcff9b9",
     "01_mid_lower": "67237e99ab9c7a18b119aba749045dc6cb69de1bf74636c5f3a350743156e0eb",
-    "02_mid_upper": "bd08322e4120e1a085afbd342e39436cbf9d20848bdcb2563a34ecea23be59bb",
+    "02_mid_upper": "aec20c045200d937534103b3422661e50a0f92435f27f4a10a1aee68a0f007e2",
     "03_rear_lower": "2bb8146d5d051697a589673e5875a9afd23891ad79a374c9264bc45fdbf75ed1",
-    "04_rear_upper": "a885873cc6ff914ebdbf9999891145278c747fda2b8b429f384f9b1e6e119fe7",
+    "04_rear_upper": "371a872696931e38310e38946ee4229a1a182dfe14e2f35f3edab2c0c7043964",
     "05_pin_bridge": "23a22c9ee6c7a00ad4a9ef7f72e479c8f977fd7edd557186a3114663d9b7a3e0",
     "06_front_upper": "187e78da4627642bfe85b741c64e26a5a3420f7add6592e059b7487eacff5384",
     "Siris_778454": "831ab830487672b47323f427d6d08f8c276f0107c63de7ff16c7199ea9939fd3"
@@ -1549,7 +1575,7 @@
           "waypoints_mm": [
             [
               0,
-              -202,
+              -202.0,
               0
             ],
             [
@@ -1560,43 +1586,7 @@
           ],
           "max_step_mm": 1,
           "samples": 203,
-          "collisions": [
-            {
-              "pair": [
-                "paar15_gt33_upper",
-                "ldx_gt33_upper_7075"
-              ],
-              "first_mm": [
-                0.0,
-                -88.0,
-                0.0
-              ],
-              "count": 88,
-              "peak_mm3": 0.342387036,
-              "last_mm": [
-                0.0,
-                -1.0,
-                0.0
-              ],
-              "peak_mm": [
-                0.0,
-                -74.0,
-                0.0
-              ],
-              "bounds_mm": [
-                [
-                  -11.1,
-                  74.07157,
-                  -16.45
-                ],
-                [
-                  -10.0,
-                  75.54016,
-                  -16.12429
-                ]
-              ]
-            }
-          ]
+          "collisions": []
         },
         "rear_pin": {
           "moving": [
@@ -1724,43 +1714,7 @@
           ],
           "max_step_mm": 1,
           "samples": 67,
-          "collisions": [
-            {
-              "pair": [
-                "02_mid_upper",
-                "ldx_gt33_upper_7075"
-              ],
-              "first_mm": [
-                0.0,
-                -50.0,
-                0.0
-              ],
-              "count": 12,
-              "peak_mm3": 0.342386435,
-              "last_mm": [
-                0.0,
-                -61.0,
-                0.0
-              ],
-              "peak_mm": [
-                0.0,
-                -58.0,
-                0.0
-              ],
-              "bounds_mm": [
-                [
-                  -11.1,
-                  74.07157,
-                  -16.45
-                ],
-                [
-                  -10.0,
-                  75.54016,
-                  -16.12429
-                ]
-              ]
-            }
-          ]
+          "collisions": []
         },
         "rear_pair": {
           "moving": [
@@ -1914,7 +1868,7 @@
           "waypoints_mm": [
             [
               0,
-              -202,
+              -202.0,
               0
             ],
             [
