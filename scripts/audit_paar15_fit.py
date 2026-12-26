@@ -134,15 +134,20 @@ def _feed(parts):
             "xy_mm": center.round(6).tolist(), "z_mm": [bottom, top], "trials": trials}
 
 
-def _comparison(parts, files, sources, refs):
-    # These registrations apply only to the named STEP releases. Keep Z offsets of the pins visible:
-    # align cylinder axes and the longitudinal pin station, never force two non-coincident axes together.
-    siris = cad.b3d.import_step(str(refs / "references/Siris_Rui_778454_Gearbox_V2.STEP"))
-    atelier = cad.b3d.import_step(str(sources / "atelier_gearbox_v2/gearbox-v2.step"))
-    if len(siris.solids()) != 1 or len(atelier.solids()) != 49:
-        raise ValueError("Неизвестная версия референсного STEP")
-    scan = cad.tm_to_man(cad.shape_to_trimesh_mapped(siris.solids()[0], lambda p: [
+def siris_scan(path):
+    # Registration for Siris #778454 only. Preserve the pin's Z offset from the cylinder axis.
+    siris = cad.b3d.import_step(str(path))
+    if len(siris.solids()) != 1:
+        raise ValueError("Неизвестная версия Siris #778454")
+    return cad.tm_to_man(cad.shape_to_trimesh_mapped(siris.solids()[0], lambda p: [
         p.X() + 31, p.Y() - 56.5157 + cad.REAR_PIN_Y, p.Z() - 26.5777]))
+
+
+def _comparison(parts, files, sources, refs):
+    scan = siris_scan(refs / "references/Siris_Rui_778454_Gearbox_V2.STEP")
+    atelier = cad.b3d.import_step(str(sources / "atelier_gearbox_v2/gearbox-v2.step"))
+    if len(atelier.solids()) != 49:
+        raise ValueError("Неизвестная версия Atelier #199120")
     shell = cad.tm_to_man(trimesh.util.concatenate([
         cad.shape_to_trimesh_mapped(s, lambda p: [p.X() + 0.457206, 170.01 - (p.Z() + 12.057392), p.Y() - 51.220797])
         for s in atelier.solids()[:2]]))

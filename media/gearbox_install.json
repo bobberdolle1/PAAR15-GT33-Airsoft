@@ -1,0 +1,3181 @@
+{
+  "status": "REVIEW",
+  "scope": "Rigid envelopes, sampled paths only; no proof of actual fit, feeding or strength",
+  "input_sha256": {
+    "paar15_gt33_assembly_preview.glb": "aa9117e9c51fc2801fa6b7ade1b65d6df9f07931b8ac5c41339294e00895e08c",
+    "01_mid_lower": "67237e99ab9c7a18b119aba749045dc6cb69de1bf74636c5f3a350743156e0eb",
+    "02_mid_upper": "bd08322e4120e1a085afbd342e39436cbf9d20848bdcb2563a34ecea23be59bb",
+    "03_rear_lower": "2bb8146d5d051697a589673e5875a9afd23891ad79a374c9264bc45fdbf75ed1",
+    "04_rear_upper": "a885873cc6ff914ebdbf9999891145278c747fda2b8b429f384f9b1e6e119fe7",
+    "05_pin_bridge": "23a22c9ee6c7a00ad4a9ef7f72e479c8f977fd7edd557186a3114663d9b7a3e0",
+    "06_front_upper": "187e78da4627642bfe85b741c64e26a5a3420f7add6592e059b7487eacff5384",
+    "Siris_778454": "831ab830487672b47323f427d6d08f8c276f0107c63de7ff16c7199ea9939fd3"
+  },
+  "volume_threshold_mm3": 0.0001,
+  "gap_cutoff_mm": 2.0,
+  "static": {
+    "sets": {
+      "LDX/preview": {
+        "members": [
+          "barrel_mount_shifted",
+          "barrel_shifted",
+          "front_pin_shifted",
+          "gt33_nose_bushing_15to12",
+          "handguard_v2_shifted",
+          "ldx_gt33_lower_7075",
+          "ldx_gt33_upper_7075",
+          "m4_magazine_shifted_ref",
+          "mag_button1_right",
+          "mag_button_2_left_ambi",
+          "paar15_gt33_buffer_tube_qsc",
+          "paar15_gt33_lower",
+          "paar15_gt33_mag_catch",
+          "paar15_gt33_sling_plate_qsc",
+          "paar15_gt33_upper",
+          "rear_pin_aligned",
+          "rotary_m4_hopup_ref",
+          "simplified_stock_bit"
+        ],
+        "pairs": 153,
+        "overlaps": [
+          [
+            "handguard_v2_shifted",
+            "paar15_gt33_upper"
+          ],
+          [
+            "ldx_gt33_lower_7075",
+            "ldx_gt33_upper_7075"
+          ]
+        ]
+      },
+      "LDX/standard": {
+        "members": [
+          "M3_gauge_21",
+          "M3_gauge_35",
+          "M6_gauge",
+          "barrel_mount_shifted",
+          "barrel_shifted",
+          "barrel_square_nut_retainer",
+          "bottom_rail",
+          "front_pin_shifted",
+          "front_screw_plug",
+          "gasblock",
+          "gt33_nose_bushing_15to12",
+          "handguard_v2_shifted",
+          "ldx_gt33_lower_7075",
+          "ldx_gt33_upper_7075",
+          "left__right_rail",
+          "m4_magazine_shifted_ref",
+          "mag_button1_right",
+          "mag_button_2_left_ambi",
+          "mag_release_link",
+          "muzzle_device_p1",
+          "muzzle_device_p2",
+          "opposite_rail",
+          "paar15_gt33_buffer_tube_qsc",
+          "paar15_gt33_lower",
+          "paar15_gt33_mag_catch",
+          "paar15_gt33_sling_plate_qsc",
+          "paar15_gt33_upper",
+          "rear_pin_aligned",
+          "right_selector_plug",
+          "rotary_m4_hopup_ref",
+          "simplified_buttpad",
+          "simplified_stock_bit",
+          "simplified_stock_latch"
+        ],
+        "pairs": 528,
+        "overlaps": [
+          [
+            "handguard_v2_shifted",
+            "paar15_gt33_upper"
+          ],
+          [
+            "ldx_gt33_lower_7075",
+            "ldx_gt33_upper_7075"
+          ],
+          [
+            "mag_release_link",
+            "paar15_gt33_lower"
+          ]
+        ]
+      },
+      "LDX/plus_50": {
+        "members": [
+          "M3_gauge_21",
+          "M3_gauge_35",
+          "M6_gauge",
+          "barrel_extention_+50mm",
+          "barrel_mount_shifted",
+          "barrel_square_nut_retainer",
+          "bottom_rail",
+          "extendable_barrel_pt1",
+          "front_pin_shifted",
+          "front_screw_plug",
+          "gasblock",
+          "gt33_nose_bushing_15to12",
+          "handguard_v2_shifted",
+          "ldx_gt33_lower_7075",
+          "ldx_gt33_upper_7075",
+          "left__right_rail",
+          "m4_magazine_shifted_ref",
+          "mag_button1_right",
+          "mag_button_2_left_ambi",
+          "mag_release_link",
+          "muzzle_device_p1_forward_50",
+          "muzzle_device_p2_forward_50",
+          "opposite_rail",
+          "paar15_gt33_buffer_tube_qsc",
+          "paar15_gt33_lower",
+          "paar15_gt33_mag_catch",
+          "paar15_gt33_sling_plate_qsc",
+          "paar15_gt33_upper",
+          "rear_pin_aligned",
+          "right_selector_plug",
+          "rotary_m4_hopup_ref",
+          "simplified_buttpad",
+          "simplified_stock_bit",
+          "simplified_stock_latch"
+        ],
+        "pairs": 561,
+        "overlaps": [
+          [
+            "handguard_v2_shifted",
+            "paar15_gt33_upper"
+          ],
+          [
+            "ldx_gt33_lower_7075",
+            "ldx_gt33_upper_7075"
+          ],
+          [
+            "mag_release_link",
+            "paar15_gt33_lower"
+          ]
+        ]
+      },
+      "LDX/pair_1": {
+        "members": [
+          "01_mid_lower",
+          "02_mid_upper",
+          "ldx_gt33_lower_7075",
+          "ldx_gt33_upper_7075"
+        ],
+        "pairs": 6,
+        "overlaps": [
+          [
+            "ldx_gt33_lower_7075",
+            "ldx_gt33_upper_7075"
+          ]
+        ]
+      },
+      "LDX/pair_2": {
+        "members": [
+          "03_rear_lower",
+          "04_rear_upper",
+          "ldx_gt33_lower_7075",
+          "ldx_gt33_upper_7075",
+          "rear_pin_aligned"
+        ],
+        "pairs": 10,
+        "overlaps": [
+          [
+            "ldx_gt33_lower_7075",
+            "ldx_gt33_upper_7075"
+          ]
+        ]
+      },
+      "LDX/pair_3": {
+        "members": [
+          "05_pin_bridge",
+          "06_front_upper",
+          "front_pin_shifted",
+          "ldx_gt33_lower_7075",
+          "ldx_gt33_upper_7075",
+          "rear_pin_aligned",
+          "rotary_m4_hopup_ref"
+        ],
+        "pairs": 21,
+        "overlaps": [
+          [
+            "ldx_gt33_lower_7075",
+            "ldx_gt33_upper_7075"
+          ]
+        ]
+      },
+      "Siris_778454/preview": {
+        "members": [
+          "Siris_778454",
+          "barrel_mount_shifted",
+          "barrel_shifted",
+          "front_pin_shifted",
+          "gt33_nose_bushing_15to12",
+          "handguard_v2_shifted",
+          "m4_magazine_shifted_ref",
+          "mag_button1_right",
+          "mag_button_2_left_ambi",
+          "paar15_gt33_buffer_tube_qsc",
+          "paar15_gt33_lower",
+          "paar15_gt33_mag_catch",
+          "paar15_gt33_sling_plate_qsc",
+          "paar15_gt33_upper",
+          "rear_pin_aligned",
+          "rotary_m4_hopup_ref",
+          "simplified_stock_bit"
+        ],
+        "pairs": 136,
+        "overlaps": [
+          [
+            "Siris_778454",
+            "m4_magazine_shifted_ref"
+          ],
+          [
+            "Siris_778454",
+            "paar15_gt33_lower"
+          ],
+          [
+            "Siris_778454",
+            "paar15_gt33_mag_catch"
+          ],
+          [
+            "handguard_v2_shifted",
+            "paar15_gt33_upper"
+          ]
+        ]
+      },
+      "Siris_778454/standard": {
+        "members": [
+          "M3_gauge_21",
+          "M3_gauge_35",
+          "M6_gauge",
+          "Siris_778454",
+          "barrel_mount_shifted",
+          "barrel_shifted",
+          "barrel_square_nut_retainer",
+          "bottom_rail",
+          "front_pin_shifted",
+          "front_screw_plug",
+          "gasblock",
+          "gt33_nose_bushing_15to12",
+          "handguard_v2_shifted",
+          "left__right_rail",
+          "m4_magazine_shifted_ref",
+          "mag_button1_right",
+          "mag_button_2_left_ambi",
+          "mag_release_link",
+          "muzzle_device_p1",
+          "muzzle_device_p2",
+          "opposite_rail",
+          "paar15_gt33_buffer_tube_qsc",
+          "paar15_gt33_lower",
+          "paar15_gt33_mag_catch",
+          "paar15_gt33_sling_plate_qsc",
+          "paar15_gt33_upper",
+          "rear_pin_aligned",
+          "right_selector_plug",
+          "rotary_m4_hopup_ref",
+          "simplified_buttpad",
+          "simplified_stock_bit",
+          "simplified_stock_latch"
+        ],
+        "pairs": 496,
+        "overlaps": [
+          [
+            "Siris_778454",
+            "m4_magazine_shifted_ref"
+          ],
+          [
+            "Siris_778454",
+            "mag_release_link"
+          ],
+          [
+            "Siris_778454",
+            "paar15_gt33_lower"
+          ],
+          [
+            "Siris_778454",
+            "paar15_gt33_mag_catch"
+          ],
+          [
+            "handguard_v2_shifted",
+            "paar15_gt33_upper"
+          ],
+          [
+            "mag_release_link",
+            "paar15_gt33_lower"
+          ]
+        ]
+      },
+      "Siris_778454/plus_50": {
+        "members": [
+          "M3_gauge_21",
+          "M3_gauge_35",
+          "M6_gauge",
+          "Siris_778454",
+          "barrel_extention_+50mm",
+          "barrel_mount_shifted",
+          "barrel_square_nut_retainer",
+          "bottom_rail",
+          "extendable_barrel_pt1",
+          "front_pin_shifted",
+          "front_screw_plug",
+          "gasblock",
+          "gt33_nose_bushing_15to12",
+          "handguard_v2_shifted",
+          "left__right_rail",
+          "m4_magazine_shifted_ref",
+          "mag_button1_right",
+          "mag_button_2_left_ambi",
+          "mag_release_link",
+          "muzzle_device_p1_forward_50",
+          "muzzle_device_p2_forward_50",
+          "opposite_rail",
+          "paar15_gt33_buffer_tube_qsc",
+          "paar15_gt33_lower",
+          "paar15_gt33_mag_catch",
+          "paar15_gt33_sling_plate_qsc",
+          "paar15_gt33_upper",
+          "rear_pin_aligned",
+          "right_selector_plug",
+          "rotary_m4_hopup_ref",
+          "simplified_buttpad",
+          "simplified_stock_bit",
+          "simplified_stock_latch"
+        ],
+        "pairs": 528,
+        "overlaps": [
+          [
+            "Siris_778454",
+            "m4_magazine_shifted_ref"
+          ],
+          [
+            "Siris_778454",
+            "mag_release_link"
+          ],
+          [
+            "Siris_778454",
+            "paar15_gt33_lower"
+          ],
+          [
+            "Siris_778454",
+            "paar15_gt33_mag_catch"
+          ],
+          [
+            "handguard_v2_shifted",
+            "paar15_gt33_upper"
+          ],
+          [
+            "mag_release_link",
+            "paar15_gt33_lower"
+          ]
+        ]
+      },
+      "Siris_778454/pair_1": {
+        "members": [
+          "01_mid_lower",
+          "02_mid_upper",
+          "Siris_778454"
+        ],
+        "pairs": 3,
+        "overlaps": [
+          [
+            "01_mid_lower",
+            "Siris_778454"
+          ]
+        ]
+      },
+      "Siris_778454/pair_2": {
+        "members": [
+          "03_rear_lower",
+          "04_rear_upper",
+          "Siris_778454",
+          "rear_pin_aligned"
+        ],
+        "pairs": 6,
+        "overlaps": [
+          [
+            "03_rear_lower",
+            "Siris_778454"
+          ]
+        ]
+      },
+      "Siris_778454/pair_3": {
+        "members": [
+          "05_pin_bridge",
+          "06_front_upper",
+          "Siris_778454",
+          "front_pin_shifted",
+          "rear_pin_aligned",
+          "rotary_m4_hopup_ref"
+        ],
+        "pairs": 15,
+        "overlaps": [
+          [
+            "05_pin_bridge",
+            "Siris_778454"
+          ]
+        ]
+      }
+    },
+    "distinct_pairs": 718,
+    "near_or_overlapping": [
+      {
+        "parts": [
+          "01_mid_lower",
+          "02_mid_upper"
+        ],
+        "gap_mm": 0.199998
+      },
+      {
+        "parts": [
+          "01_mid_lower",
+          "Siris_778454"
+        ],
+        "overlap_mm3": 80.360413363,
+        "bounds_mm": [
+          [
+            -9.0,
+            125.45,
+            -53.5
+          ],
+          [
+            12.0,
+            135.45,
+            -18.42178
+          ]
+        ]
+      },
+      {
+        "parts": [
+          "01_mid_lower",
+          "ldx_gt33_lower_7075"
+        ],
+        "gap_mm": 0.0
+      },
+      {
+        "parts": [
+          "01_mid_lower",
+          "ldx_gt33_upper_7075"
+        ],
+        "gap_mm": 0.9
+      },
+      {
+        "parts": [
+          "02_mid_upper",
+          "Siris_778454"
+        ],
+        "gap_mm": 0.240612
+      },
+      {
+        "parts": [
+          "02_mid_upper",
+          "ldx_gt33_lower_7075"
+        ],
+        "gap_mm": 1.235586
+      },
+      {
+        "parts": [
+          "02_mid_upper",
+          "ldx_gt33_upper_7075"
+        ],
+        "gap_mm": 0.17215
+      },
+      {
+        "parts": [
+          "03_rear_lower",
+          "04_rear_upper"
+        ],
+        "gap_mm": 0.119995
+      },
+      {
+        "parts": [
+          "03_rear_lower",
+          "Siris_778454"
+        ],
+        "overlap_mm3": 7.14454125,
+        "bounds_mm": [
+          [
+            -9.0,
+            163.0,
+            -33.67059
+          ],
+          [
+            12.0,
+            175.0,
+            -17.57969
+          ]
+        ]
+      },
+      {
+        "parts": [
+          "03_rear_lower",
+          "ldx_gt33_lower_7075"
+        ],
+        "gap_mm": 0.0
+      },
+      {
+        "parts": [
+          "03_rear_lower",
+          "ldx_gt33_upper_7075"
+        ],
+        "gap_mm": 0.582483
+      },
+      {
+        "parts": [
+          "03_rear_lower",
+          "rear_pin_aligned"
+        ],
+        "gap_mm": 0.099999
+      },
+      {
+        "parts": [
+          "04_rear_upper",
+          "Siris_778454"
+        ],
+        "gap_mm": 0.240611
+      },
+      {
+        "parts": [
+          "04_rear_upper",
+          "ldx_gt33_lower_7075"
+        ],
+        "gap_mm": 1.434342
+      },
+      {
+        "parts": [
+          "04_rear_upper",
+          "ldx_gt33_upper_7075"
+        ],
+        "gap_mm": 0.171194
+      },
+      {
+        "parts": [
+          "05_pin_bridge",
+          "06_front_upper"
+        ],
+        "gap_mm": 0.2
+      },
+      {
+        "parts": [
+          "05_pin_bridge",
+          "Siris_778454"
+        ],
+        "overlap_mm3": 417.367091434,
+        "bounds_mm": [
+          [
+            -9.0,
+            90.10454,
+            -28.7
+          ],
+          [
+            12.0,
+            175.0,
+            -17.57969
+          ]
+        ]
+      },
+      {
+        "parts": [
+          "05_pin_bridge",
+          "front_pin_shifted"
+        ],
+        "gap_mm": 0.0
+      },
+      {
+        "parts": [
+          "05_pin_bridge",
+          "ldx_gt33_lower_7075"
+        ],
+        "gap_mm": 0.0
+      },
+      {
+        "parts": [
+          "05_pin_bridge",
+          "ldx_gt33_upper_7075"
+        ],
+        "gap_mm": 0.099999
+      },
+      {
+        "parts": [
+          "05_pin_bridge",
+          "rear_pin_aligned"
+        ],
+        "gap_mm": 0.099999
+      },
+      {
+        "parts": [
+          "06_front_upper",
+          "Siris_778454"
+        ],
+        "gap_mm": 0.240613
+      },
+      {
+        "parts": [
+          "06_front_upper",
+          "front_pin_shifted"
+        ],
+        "gap_mm": 0.142441
+      },
+      {
+        "parts": [
+          "06_front_upper",
+          "ldx_gt33_upper_7075"
+        ],
+        "gap_mm": 0.170947
+      },
+      {
+        "parts": [
+          "06_front_upper",
+          "rotary_m4_hopup_ref"
+        ],
+        "gap_mm": 0.340702
+      },
+      {
+        "parts": [
+          "M3_gauge_21",
+          "barrel_mount_shifted"
+        ],
+        "gap_mm": 0.145999
+      },
+      {
+        "parts": [
+          "M3_gauge_21",
+          "handguard_v2_shifted"
+        ],
+        "gap_mm": 0.14597
+      },
+      {
+        "parts": [
+          "M3_gauge_21",
+          "paar15_gt33_upper"
+        ],
+        "gap_mm": 0.14597
+      },
+      {
+        "parts": [
+          "M3_gauge_35",
+          "barrel_mount_shifted"
+        ],
+        "gap_mm": 0.145999
+      },
+      {
+        "parts": [
+          "M3_gauge_35",
+          "handguard_v2_shifted"
+        ],
+        "gap_mm": 0.145968
+      },
+      {
+        "parts": [
+          "M3_gauge_35",
+          "paar15_gt33_upper"
+        ],
+        "gap_mm": 0.145968
+      },
+      {
+        "parts": [
+          "M6_gauge",
+          "Siris_778454"
+        ],
+        "gap_mm": 0.705349
+      },
+      {
+        "parts": [
+          "M6_gauge",
+          "barrel_mount_shifted"
+        ],
+        "gap_mm": 0.142326
+      },
+      {
+        "parts": [
+          "M6_gauge",
+          "gasblock"
+        ],
+        "gap_mm": 0.142326
+      },
+      {
+        "parts": [
+          "M6_gauge",
+          "handguard_v2_shifted"
+        ],
+        "gap_mm": 0.142326
+      },
+      {
+        "parts": [
+          "M6_gauge",
+          "ldx_gt33_upper_7075"
+        ],
+        "gap_mm": 1.075722
+      },
+      {
+        "parts": [
+          "M6_gauge",
+          "paar15_gt33_lower"
+        ],
+        "gap_mm": 0.142326
+      },
+      {
+        "parts": [
+          "M6_gauge",
+          "paar15_gt33_upper"
+        ],
+        "gap_mm": 0.142326
+      },
+      {
+        "parts": [
+          "Siris_778454",
+          "m4_magazine_shifted_ref"
+        ],
+        "overlap_mm3": 22.163496392,
+        "bounds_mm": [
+          [
+            -8.36603,
+            51.31121,
+            -24.10535
+          ],
+          [
+            8.36603,
+            72.54915,
+            -24.03522
+          ]
+        ]
+      },
+      {
+        "parts": [
+          "Siris_778454",
+          "mag_button_2_left_ambi"
+        ],
+        "gap_mm": 1.281722
+      },
+      {
+        "parts": [
+          "Siris_778454",
+          "mag_release_link"
+        ],
+        "overlap_mm3": 7.974150804,
+        "bounds_mm": [
+          [
+            1.89266,
+            79.1075,
+            -37.61319
+          ],
+          [
+            8.9497,
+            79.8,
+            -33.57237
+          ]
+        ]
+      },
+      {
+        "parts": [
+          "Siris_778454",
+          "paar15_gt33_lower"
+        ],
+        "overlap_mm3": 617.120332524,
+        "bounds_mm": [
+          [
+            -9.0,
+            79.1075,
+            -49.30631
+          ],
+          [
+            12.0,
+            172.3462,
+            -18.42178
+          ]
+        ]
+      },
+      {
+        "parts": [
+          "Siris_778454",
+          "paar15_gt33_mag_catch"
+        ],
+        "overlap_mm3": 138.016409743,
+        "bounds_mm": [
+          [
+            -9.0,
+            80.89999,
+            -38.29905
+          ],
+          [
+            9.0,
+            86.79457,
+            -32.40095
+          ]
+        ]
+      },
+      {
+        "parts": [
+          "Siris_778454",
+          "paar15_gt33_upper"
+        ],
+        "gap_mm": 0.240612
+      },
+      {
+        "parts": [
+          "Siris_778454",
+          "rear_pin_aligned"
+        ],
+        "gap_mm": 0.142858
+      },
+      {
+        "parts": [
+          "Siris_778454",
+          "right_selector_plug"
+        ],
+        "gap_mm": 1.2
+      },
+      {
+        "parts": [
+          "barrel_extention_+50mm",
+          "extendable_barrel_pt1"
+        ],
+        "gap_mm": 0.057277
+      },
+      {
+        "parts": [
+          "barrel_extention_+50mm",
+          "gasblock"
+        ],
+        "gap_mm": 0.192133
+      },
+      {
+        "parts": [
+          "barrel_extention_+50mm",
+          "muzzle_device_p1_forward_50"
+        ],
+        "gap_mm": 0.092318
+      },
+      {
+        "parts": [
+          "barrel_extention_+50mm",
+          "muzzle_device_p2_forward_50"
+        ],
+        "gap_mm": 0.092318
+      },
+      {
+        "parts": [
+          "barrel_mount_shifted",
+          "barrel_shifted"
+        ],
+        "gap_mm": 0.091072
+      },
+      {
+        "parts": [
+          "barrel_mount_shifted",
+          "barrel_square_nut_retainer"
+        ],
+        "gap_mm": 0.192146
+      },
+      {
+        "parts": [
+          "barrel_mount_shifted",
+          "extendable_barrel_pt1"
+        ],
+        "gap_mm": 0.091073
+      },
+      {
+        "parts": [
+          "barrel_mount_shifted",
+          "handguard_v2_shifted"
+        ],
+        "gap_mm": 0.0
+      },
+      {
+        "parts": [
+          "barrel_mount_shifted",
+          "paar15_gt33_upper"
+        ],
+        "gap_mm": 0.170235
+      },
+      {
+        "parts": [
+          "barrel_mount_shifted",
+          "rotary_m4_hopup_ref"
+        ],
+        "gap_mm": 0.0
+      },
+      {
+        "parts": [
+          "barrel_shifted",
+          "gasblock"
+        ],
+        "gap_mm": 0.192135
+      },
+      {
+        "parts": [
+          "barrel_shifted",
+          "muzzle_device_p1"
+        ],
+        "gap_mm": 0.092319
+      },
+      {
+        "parts": [
+          "barrel_shifted",
+          "muzzle_device_p2"
+        ],
+        "gap_mm": 0.09232
+      },
+      {
+        "parts": [
+          "barrel_square_nut_retainer",
+          "rotary_m4_hopup_ref"
+        ],
+        "gap_mm": 1.299987
+      },
+      {
+        "parts": [
+          "bottom_rail",
+          "gasblock"
+        ],
+        "gap_mm": 0.199997
+      },
+      {
+        "parts": [
+          "bottom_rail",
+          "handguard_v2_shifted"
+        ],
+        "gap_mm": 0.15
+      },
+      {
+        "parts": [
+          "bottom_rail",
+          "paar15_gt33_upper"
+        ],
+        "gap_mm": 0.282844
+      },
+      {
+        "parts": [
+          "extendable_barrel_pt1",
+          "gasblock"
+        ],
+        "gap_mm": 0.199997
+      },
+      {
+        "parts": [
+          "front_pin_shifted",
+          "paar15_gt33_lower"
+        ],
+        "gap_mm": 0.0
+      },
+      {
+        "parts": [
+          "front_pin_shifted",
+          "paar15_gt33_upper"
+        ],
+        "gap_mm": 0.142447
+      },
+      {
+        "parts": [
+          "front_screw_plug",
+          "gasblock"
+        ],
+        "gap_mm": 0.0
+      },
+      {
+        "parts": [
+          "gasblock",
+          "handguard_v2_shifted"
+        ],
+        "gap_mm": 0.199991
+      },
+      {
+        "parts": [
+          "gt33_nose_bushing_15to12",
+          "ldx_gt33_upper_7075"
+        ],
+        "gap_mm": 0.095716
+      },
+      {
+        "parts": [
+          "gt33_nose_bushing_15to12",
+          "rotary_m4_hopup_ref"
+        ],
+        "gap_mm": 0.074977
+      },
+      {
+        "parts": [
+          "handguard_v2_shifted",
+          "left__right_rail"
+        ],
+        "gap_mm": 0.15
+      },
+      {
+        "parts": [
+          "handguard_v2_shifted",
+          "opposite_rail"
+        ],
+        "gap_mm": 0.15
+      },
+      {
+        "parts": [
+          "handguard_v2_shifted",
+          "paar15_gt33_upper"
+        ],
+        "overlap_mm3": 0.550294732,
+        "bounds_mm": [
+          [
+            -6.0,
+            -47.59999,
+            17.45
+          ],
+          [
+            6.0,
+            -17.79999,
+            31.0
+          ]
+        ]
+      },
+      {
+        "parts": [
+          "ldx_gt33_lower_7075",
+          "ldx_gt33_upper_7075"
+        ],
+        "overlap_mm3": 0.000300312,
+        "bounds_mm": [
+          [
+            -4.0,
+            166.20572,
+            -26.24162
+          ],
+          [
+            3.0003,
+            182.6733,
+            -17.17572
+          ]
+        ]
+      },
+      {
+        "parts": [
+          "ldx_gt33_lower_7075",
+          "mag_button_2_left_ambi"
+        ],
+        "gap_mm": 1.744556
+      },
+      {
+        "parts": [
+          "ldx_gt33_lower_7075",
+          "mag_release_link"
+        ],
+        "gap_mm": 1.430136
+      },
+      {
+        "parts": [
+          "ldx_gt33_lower_7075",
+          "paar15_gt33_lower"
+        ],
+        "gap_mm": 0.0
+      },
+      {
+        "parts": [
+          "ldx_gt33_lower_7075",
+          "paar15_gt33_mag_catch"
+        ],
+        "gap_mm": 0.062133
+      },
+      {
+        "parts": [
+          "ldx_gt33_lower_7075",
+          "paar15_gt33_upper"
+        ],
+        "gap_mm": 1.235585
+      },
+      {
+        "parts": [
+          "ldx_gt33_lower_7075",
+          "rear_pin_aligned"
+        ],
+        "gap_mm": 0.298629
+      },
+      {
+        "parts": [
+          "ldx_gt33_lower_7075",
+          "right_selector_plug"
+        ],
+        "gap_mm": 1.2
+      },
+      {
+        "parts": [
+          "ldx_gt33_upper_7075",
+          "m4_magazine_shifted_ref"
+        ],
+        "gap_mm": 0.079498
+      },
+      {
+        "parts": [
+          "ldx_gt33_upper_7075",
+          "paar15_gt33_lower"
+        ],
+        "gap_mm": 0.099999
+      },
+      {
+        "parts": [
+          "ldx_gt33_upper_7075",
+          "paar15_gt33_upper"
+        ],
+        "gap_mm": 0.170926
+      },
+      {
+        "parts": [
+          "ldx_gt33_upper_7075",
+          "rear_pin_aligned"
+        ],
+        "gap_mm": 0.298552
+      },
+      {
+        "parts": [
+          "ldx_gt33_upper_7075",
+          "rotary_m4_hopup_ref"
+        ],
+        "gap_mm": 0.977282
+      },
+      {
+        "parts": [
+          "left__right_rail",
+          "paar15_gt33_upper"
+        ],
+        "gap_mm": 0.282844
+      },
+      {
+        "parts": [
+          "m4_magazine_shifted_ref",
+          "paar15_gt33_lower"
+        ],
+        "gap_mm": 0.11689
+      },
+      {
+        "parts": [
+          "m4_magazine_shifted_ref",
+          "paar15_gt33_mag_catch"
+        ],
+        "gap_mm": 0.248333
+      },
+      {
+        "parts": [
+          "m4_magazine_shifted_ref",
+          "paar15_gt33_upper"
+        ],
+        "gap_mm": 1.417888
+      },
+      {
+        "parts": [
+          "m4_magazine_shifted_ref",
+          "rotary_m4_hopup_ref"
+        ],
+        "gap_mm": 0.484558
+      },
+      {
+        "parts": [
+          "mag_button1_right",
+          "paar15_gt33_lower"
+        ],
+        "gap_mm": 0.031514
+      },
+      {
+        "parts": [
+          "mag_button1_right",
+          "paar15_gt33_mag_catch"
+        ],
+        "gap_mm": 0.043709
+      },
+      {
+        "parts": [
+          "mag_button_2_left_ambi",
+          "mag_release_link"
+        ],
+        "gap_mm": 0.2
+      },
+      {
+        "parts": [
+          "mag_button_2_left_ambi",
+          "paar15_gt33_lower"
+        ],
+        "gap_mm": 0.195707
+      },
+      {
+        "parts": [
+          "mag_button_2_left_ambi",
+          "paar15_gt33_mag_catch"
+        ],
+        "gap_mm": 1.830206
+      },
+      {
+        "parts": [
+          "mag_release_link",
+          "paar15_gt33_lower"
+        ],
+        "overlap_mm3": 0.7059184,
+        "bounds_mm": [
+          [
+            6.7,
+            78.6,
+            -39.13153
+          ],
+          [
+            7.3,
+            79.8,
+            -37.53137
+          ]
+        ]
+      },
+      {
+        "parts": [
+          "mag_release_link",
+          "paar15_gt33_mag_catch"
+        ],
+        "gap_mm": 1.099991
+      },
+      {
+        "parts": [
+          "muzzle_device_p1",
+          "muzzle_device_p2"
+        ],
+        "gap_mm": 0.2
+      },
+      {
+        "parts": [
+          "muzzle_device_p1_forward_50",
+          "muzzle_device_p2_forward_50"
+        ],
+        "gap_mm": 0.2
+      },
+      {
+        "parts": [
+          "opposite_rail",
+          "paar15_gt33_upper"
+        ],
+        "gap_mm": 0.282844
+      },
+      {
+        "parts": [
+          "paar15_gt33_buffer_tube_qsc",
+          "paar15_gt33_lower"
+        ],
+        "gap_mm": 0.199845
+      },
+      {
+        "parts": [
+          "paar15_gt33_buffer_tube_qsc",
+          "paar15_gt33_sling_plate_qsc"
+        ],
+        "gap_mm": 0.050003
+      },
+      {
+        "parts": [
+          "paar15_gt33_buffer_tube_qsc",
+          "simplified_stock_bit"
+        ],
+        "gap_mm": 0.199997
+      },
+      {
+        "parts": [
+          "paar15_gt33_buffer_tube_qsc",
+          "simplified_stock_latch"
+        ],
+        "gap_mm": 0.292013
+      },
+      {
+        "parts": [
+          "paar15_gt33_lower",
+          "paar15_gt33_mag_catch"
+        ],
+        "gap_mm": 0.0
+      },
+      {
+        "parts": [
+          "paar15_gt33_lower",
+          "paar15_gt33_sling_plate_qsc"
+        ],
+        "gap_mm": 0.0
+      },
+      {
+        "parts": [
+          "paar15_gt33_lower",
+          "paar15_gt33_upper"
+        ],
+        "gap_mm": 0.119995
+      },
+      {
+        "parts": [
+          "paar15_gt33_lower",
+          "rear_pin_aligned"
+        ],
+        "gap_mm": 0.099999
+      },
+      {
+        "parts": [
+          "paar15_gt33_lower",
+          "right_selector_plug"
+        ],
+        "gap_mm": 0.0
+      },
+      {
+        "parts": [
+          "paar15_gt33_lower",
+          "simplified_stock_bit"
+        ],
+        "gap_mm": 0.583095
+      },
+      {
+        "parts": [
+          "paar15_gt33_upper",
+          "rotary_m4_hopup_ref"
+        ],
+        "gap_mm": 0.340703
+      },
+      {
+        "parts": [
+          "simplified_buttpad",
+          "simplified_stock_bit"
+        ],
+        "gap_mm": 0.199973
+      },
+      {
+        "parts": [
+          "simplified_stock_bit",
+          "simplified_stock_latch"
+        ],
+        "gap_mm": 0.19999
+      }
+    ]
+  },
+  "motion": {
+    "LDX": {
+      "assembly": {
+        "straight_down": {
+          "moving": [
+            "ldx_gt33_lower_7075",
+            "ldx_gt33_upper_7075"
+          ],
+          "fixed": [
+            "paar15_gt33_lower"
+          ],
+          "waypoints_mm": [
+            [
+              0,
+              0,
+              113
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "max_step_mm": 2,
+          "samples": 58,
+          "collisions": [
+            {
+              "pair": [
+                "ldx_gt33_lower_7075",
+                "paar15_gt33_lower"
+              ],
+              "first_mm": [
+                0.0,
+                0.0,
+                61.45614
+              ],
+              "count": 17,
+              "peak_mm3": 673.313788226,
+              "last_mm": [
+                0.0,
+                0.0,
+                29.73684
+              ],
+              "peak_mm": [
+                0.0,
+                0.0,
+                39.64912
+              ],
+              "bounds_mm": [
+                [
+                  -9.0,
+                  185.63701,
+                  13.00473
+                ],
+                [
+                  9.0,
+                  193.65572,
+                  22.4734
+                ]
+              ]
+            },
+            {
+              "pair": [
+                "ldx_gt33_upper_7075",
+                "paar15_gt33_lower"
+              ],
+              "first_mm": [
+                0.0,
+                0.0,
+                49.5614
+              ],
+              "count": 25,
+              "peak_mm3": 796.007521759,
+              "last_mm": [
+                0.0,
+                0.0,
+                1.98246
+              ],
+              "peak_mm": [
+                0.0,
+                0.0,
+                31.7193
+              ],
+              "bounds_mm": [
+                [
+                  -10.55,
+                  185.63701,
+                  14.64358
+                ],
+                [
+                  10.55,
+                  193.33572,
+                  32.75129
+                ]
+              ]
+            }
+          ]
+        },
+        "split_lower": {
+          "moving": [
+            "ldx_gt33_lower_7075"
+          ],
+          "fixed": [
+            "paar15_gt33_lower"
+          ],
+          "waypoints_mm": [
+            [
+              0,
+              -9,
+              113
+            ],
+            [
+              0,
+              -9,
+              24
+            ],
+            [
+              0,
+              0,
+              24
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "max_step_mm": 1,
+          "samples": 123,
+          "collisions": []
+        },
+        "split_upper": {
+          "moving": [
+            "ldx_gt33_upper_7075"
+          ],
+          "fixed": [
+            "paar15_gt33_lower",
+            "ldx_gt33_lower_7075"
+          ],
+          "waypoints_mm": [
+            [
+              0,
+              -10,
+              62
+            ],
+            [
+              0,
+              -10,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "max_step_mm": 1,
+          "samples": 73,
+          "collisions": [
+            {
+              "pair": [
+                "ldx_gt33_upper_7075",
+                "ldx_gt33_lower_7075"
+              ],
+              "first_mm": [
+                0.0,
+                -10.0,
+                0.0
+              ],
+              "count": 11,
+              "peak_mm3": 0.000300312,
+              "last_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "peak_mm": [
+                0.0,
+                -3.0,
+                0.0
+              ],
+              "bounds_mm": [
+                [
+                  -4.0,
+                  166.00809,
+                  -26.0628
+                ],
+                [
+                  3.0003,
+                  179.6733,
+                  -17.17572
+                ]
+              ]
+            }
+          ]
+        },
+        "slide_upper": {
+          "moving": [
+            "paar15_gt33_upper",
+            "rotary_m4_hopup_ref",
+            "barrel_mount_shifted"
+          ],
+          "fixed": [
+            "paar15_gt33_lower",
+            "gt33_nose_bushing_15to12",
+            "ldx_gt33_lower_7075",
+            "ldx_gt33_upper_7075"
+          ],
+          "waypoints_mm": [
+            [
+              0,
+              -202,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "max_step_mm": 1,
+          "samples": 203,
+          "collisions": [
+            {
+              "pair": [
+                "paar15_gt33_upper",
+                "ldx_gt33_upper_7075"
+              ],
+              "first_mm": [
+                0.0,
+                -88.0,
+                0.0
+              ],
+              "count": 88,
+              "peak_mm3": 0.342387036,
+              "last_mm": [
+                0.0,
+                -1.0,
+                0.0
+              ],
+              "peak_mm": [
+                0.0,
+                -74.0,
+                0.0
+              ],
+              "bounds_mm": [
+                [
+                  -11.1,
+                  74.07157,
+                  -16.45
+                ],
+                [
+                  -10.0,
+                  75.54016,
+                  -16.12429
+                ]
+              ]
+            }
+          ]
+        },
+        "rear_pin": {
+          "moving": [
+            "rear_pin_aligned"
+          ],
+          "fixed": [
+            "paar15_gt33_lower",
+            "paar15_gt33_upper",
+            "ldx_gt33_lower_7075",
+            "ldx_gt33_upper_7075"
+          ],
+          "waypoints_mm": [
+            [
+              -40,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "max_step_mm": 1,
+          "samples": 41,
+          "collisions": []
+        },
+        "front_pin": {
+          "moving": [
+            "front_pin_shifted"
+          ],
+          "fixed": [
+            "paar15_gt33_lower",
+            "paar15_gt33_upper",
+            "rotary_m4_hopup_ref",
+            "ldx_gt33_lower_7075",
+            "ldx_gt33_upper_7075"
+          ],
+          "waypoints_mm": [
+            [
+              -40,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "max_step_mm": 1,
+          "samples": 41,
+          "collisions": []
+        }
+      },
+      "coupons": {
+        "mid_lower": {
+          "moving": [
+            "01_mid_lower"
+          ],
+          "fixed": [
+            "ldx_gt33_lower_7075",
+            "ldx_gt33_upper_7075"
+          ],
+          "waypoints_mm": [
+            [
+              0,
+              0,
+              -70
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "max_step_mm": 2,
+          "samples": 36,
+          "collisions": []
+        },
+        "mid_upper": {
+          "moving": [
+            "02_mid_upper"
+          ],
+          "fixed": [
+            "ldx_gt33_lower_7075",
+            "ldx_gt33_upper_7075",
+            "01_mid_lower"
+          ],
+          "waypoints_mm": [
+            [
+              0,
+              80,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "max_step_mm": 2,
+          "samples": 41,
+          "collisions": []
+        },
+        "band_forward": {
+          "moving": [
+            "02_mid_upper"
+          ],
+          "fixed": [
+            "ldx_gt33_lower_7075",
+            "ldx_gt33_upper_7075"
+          ],
+          "waypoints_mm": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              -66,
+              0
+            ]
+          ],
+          "max_step_mm": 1,
+          "samples": 67,
+          "collisions": [
+            {
+              "pair": [
+                "02_mid_upper",
+                "ldx_gt33_upper_7075"
+              ],
+              "first_mm": [
+                0.0,
+                -50.0,
+                0.0
+              ],
+              "count": 12,
+              "peak_mm3": 0.342386435,
+              "last_mm": [
+                0.0,
+                -61.0,
+                0.0
+              ],
+              "peak_mm": [
+                0.0,
+                -58.0,
+                0.0
+              ],
+              "bounds_mm": [
+                [
+                  -11.1,
+                  74.07157,
+                  -16.45
+                ],
+                [
+                  -10.0,
+                  75.54016,
+                  -16.12429
+                ]
+              ]
+            }
+          ]
+        },
+        "rear_pair": {
+          "moving": [
+            "03_rear_lower",
+            "04_rear_upper"
+          ],
+          "fixed": [
+            "ldx_gt33_lower_7075",
+            "ldx_gt33_upper_7075"
+          ],
+          "waypoints_mm": [
+            [
+              0,
+              42,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "max_step_mm": 1,
+          "samples": 43,
+          "collisions": []
+        },
+        "frame": {
+          "moving": [
+            "05_pin_bridge"
+          ],
+          "fixed": [
+            "ldx_gt33_lower_7075",
+            "ldx_gt33_upper_7075"
+          ],
+          "waypoints_mm": [
+            [
+              0,
+              0,
+              -78
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "max_step_mm": 2,
+          "samples": 40,
+          "collisions": []
+        },
+        "front": {
+          "moving": [
+            "06_front_upper",
+            "rotary_m4_hopup_ref"
+          ],
+          "fixed": [
+            "ldx_gt33_lower_7075",
+            "ldx_gt33_upper_7075",
+            "05_pin_bridge"
+          ],
+          "waypoints_mm": [
+            [
+              0,
+              -48,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "max_step_mm": 1,
+          "samples": 49,
+          "collisions": []
+        }
+      }
+    },
+    "Siris_778454": {
+      "assembly": {
+        "straight_down": {
+          "moving": [
+            "Siris_778454"
+          ],
+          "fixed": [
+            "paar15_gt33_lower"
+          ],
+          "waypoints_mm": [
+            [
+              0,
+              0,
+              113
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "max_step_mm": 2,
+          "samples": 58,
+          "collisions": [
+            {
+              "pair": [
+                "Siris_778454",
+                "paar15_gt33_lower"
+              ],
+              "first_mm": [
+                0.0,
+                0.0,
+                61.45614
+              ],
+              "count": 32,
+              "peak_mm3": 1984.023723993,
+              "last_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "peak_mm": [
+                0.0,
+                0.0,
+                37.66667
+              ],
+              "bounds_mm": [
+                [
+                  -10.49985,
+                  185.63701,
+                  13.00473
+                ],
+                [
+                  10.49669,
+                  193.61798,
+                  32.95
+                ]
+              ]
+            }
+          ]
+        },
+        "slide_upper": {
+          "moving": [
+            "paar15_gt33_upper",
+            "rotary_m4_hopup_ref",
+            "barrel_mount_shifted"
+          ],
+          "fixed": [
+            "paar15_gt33_lower",
+            "gt33_nose_bushing_15to12",
+            "Siris_778454"
+          ],
+          "waypoints_mm": [
+            [
+              0,
+              -202,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "max_step_mm": 1,
+          "samples": 203,
+          "collisions": []
+        },
+        "rear_pin": {
+          "moving": [
+            "rear_pin_aligned"
+          ],
+          "fixed": [
+            "paar15_gt33_lower",
+            "paar15_gt33_upper",
+            "Siris_778454"
+          ],
+          "waypoints_mm": [
+            [
+              -40,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "max_step_mm": 1,
+          "samples": 41,
+          "collisions": []
+        },
+        "front_pin": {
+          "moving": [
+            "front_pin_shifted"
+          ],
+          "fixed": [
+            "paar15_gt33_lower",
+            "paar15_gt33_upper",
+            "rotary_m4_hopup_ref",
+            "Siris_778454"
+          ],
+          "waypoints_mm": [
+            [
+              -40,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "max_step_mm": 1,
+          "samples": 41,
+          "collisions": []
+        }
+      },
+      "coupons": {
+        "mid_lower": {
+          "moving": [
+            "01_mid_lower"
+          ],
+          "fixed": [
+            "Siris_778454"
+          ],
+          "waypoints_mm": [
+            [
+              0,
+              0,
+              -70
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "max_step_mm": 2,
+          "samples": 36,
+          "collisions": [
+            {
+              "pair": [
+                "01_mid_lower",
+                "Siris_778454"
+              ],
+              "first_mm": [
+                0.0,
+                0.0,
+                -16.0
+              ],
+              "count": 9,
+              "peak_mm3": 80.360413363,
+              "last_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "peak_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "bounds_mm": [
+                [
+                  -9.0,
+                  125.45,
+                  -53.5
+                ],
+                [
+                  12.0,
+                  135.45,
+                  -18.42178
+                ]
+              ]
+            }
+          ]
+        },
+        "mid_upper": {
+          "moving": [
+            "02_mid_upper"
+          ],
+          "fixed": [
+            "Siris_778454",
+            "01_mid_lower"
+          ],
+          "waypoints_mm": [
+            [
+              0,
+              80,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "max_step_mm": 2,
+          "samples": 41,
+          "collisions": []
+        },
+        "band_forward": {
+          "moving": [
+            "02_mid_upper"
+          ],
+          "fixed": [
+            "Siris_778454"
+          ],
+          "waypoints_mm": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              -66,
+              0
+            ]
+          ],
+          "max_step_mm": 1,
+          "samples": 67,
+          "collisions": []
+        },
+        "rear_pair": {
+          "moving": [
+            "03_rear_lower",
+            "04_rear_upper"
+          ],
+          "fixed": [
+            "Siris_778454"
+          ],
+          "waypoints_mm": [
+            [
+              0,
+              42,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "max_step_mm": 1,
+          "samples": 43,
+          "collisions": [
+            {
+              "pair": [
+                "03_rear_lower",
+                "Siris_778454"
+              ],
+              "first_mm": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "count": 2,
+              "peak_mm3": 7.14454125,
+              "last_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "peak_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "bounds_mm": [
+                [
+                  -9.0,
+                  163.0,
+                  -33.67059
+                ],
+                [
+                  12.0,
+                  175.0,
+                  -17.57969
+                ]
+              ]
+            }
+          ]
+        },
+        "frame": {
+          "moving": [
+            "05_pin_bridge"
+          ],
+          "fixed": [
+            "Siris_778454"
+          ],
+          "waypoints_mm": [
+            [
+              0,
+              0,
+              -78
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "max_step_mm": 2,
+          "samples": 40,
+          "collisions": [
+            {
+              "pair": [
+                "05_pin_bridge",
+                "Siris_778454"
+              ],
+              "first_mm": [
+                0.0,
+                0.0,
+                -16.0
+              ],
+              "count": 9,
+              "peak_mm3": 484.005051427,
+              "last_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "peak_mm": [
+                0.0,
+                0.0,
+                -2.0
+              ],
+              "bounds_mm": [
+                [
+                  -9.0,
+                  90.10454,
+                  -30.7
+                ],
+                [
+                  12.0,
+                  175.0,
+                  -18.7
+                ]
+              ]
+            }
+          ]
+        },
+        "front": {
+          "moving": [
+            "06_front_upper",
+            "rotary_m4_hopup_ref"
+          ],
+          "fixed": [
+            "Siris_778454",
+            "05_pin_bridge"
+          ],
+          "waypoints_mm": [
+            [
+              0,
+              -48,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "max_step_mm": 1,
+          "samples": 49,
+          "collisions": []
+        }
+      }
+    }
+  },
+  "front_height": {
+    "scope": "LDX extreme patches at Y=31.5..50; scenarios, not measurements of GT3.3",
+    "ldx_height_mm": 36.86,
+    "photo_height_mm": 38.9,
+    "trials": [
+      {
+        "height_mm": 36.86,
+        "fraction_above": 0.5,
+        "crest": {
+          "shift_z_mm": 0.0,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 1.0
+            },
+            "paar15_gt33_lower": {
+              "gap_at_least_mm": 2.0
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_at_least_mm": 2.0
+            },
+            "06_front_upper": {
+              "gap_mm": 1.0
+            },
+            "05_pin_bridge": {
+              "gap_at_least_mm": 2.0
+            }
+          }
+        },
+        "base": {
+          "shift_z_mm": -0.0,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 0.5
+            },
+            "paar15_gt33_lower": {
+              "gap_mm": 0.9
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_at_least_mm": 2.0
+            },
+            "06_front_upper": {
+              "gap_mm": 0.5
+            },
+            "05_pin_bridge": {
+              "gap_mm": 0.9
+            }
+          }
+        }
+      },
+      {
+        "height_mm": 37.9,
+        "fraction_above": 0,
+        "crest": {
+          "shift_z_mm": 0.0,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 1.0
+            },
+            "paar15_gt33_lower": {
+              "gap_at_least_mm": 2.0
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_at_least_mm": 2.0
+            },
+            "06_front_upper": {
+              "gap_mm": 1.0
+            },
+            "05_pin_bridge": {
+              "gap_at_least_mm": 2.0
+            }
+          }
+        },
+        "base": {
+          "shift_z_mm": -1.04,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 0.5
+            },
+            "paar15_gt33_lower": {
+              "gap_mm": 0.5
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_mm": 1.959499
+            },
+            "06_front_upper": {
+              "gap_mm": 0.5
+            },
+            "05_pin_bridge": {
+              "gap_mm": 0.5
+            }
+          }
+        }
+      },
+      {
+        "height_mm": 37.9,
+        "fraction_above": 0.5,
+        "crest": {
+          "shift_z_mm": 0.52,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 1.0
+            },
+            "paar15_gt33_lower": {
+              "gap_at_least_mm": 2.0
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_at_least_mm": 2.0
+            },
+            "06_front_upper": {
+              "gap_mm": 1.0
+            },
+            "05_pin_bridge": {
+              "gap_at_least_mm": 2.0
+            }
+          }
+        },
+        "base": {
+          "shift_z_mm": -0.52,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 0.5
+            },
+            "paar15_gt33_lower": {
+              "gap_mm": 0.61151
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_at_least_mm": 2.0
+            },
+            "06_front_upper": {
+              "gap_mm": 0.5
+            },
+            "05_pin_bridge": {
+              "gap_mm": 0.637842
+            }
+          }
+        }
+      },
+      {
+        "height_mm": 37.9,
+        "fraction_above": 1,
+        "crest": {
+          "shift_z_mm": 1.04,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 0.850857
+            },
+            "paar15_gt33_lower": {
+              "gap_at_least_mm": 2.0
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_at_least_mm": 2.0
+            },
+            "06_front_upper": {
+              "gap_mm": 0.863226
+            },
+            "05_pin_bridge": {
+              "gap_at_least_mm": 2.0
+            }
+          }
+        },
+        "base": {
+          "shift_z_mm": 0.0,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 0.5
+            },
+            "paar15_gt33_lower": {
+              "gap_mm": 0.9
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_at_least_mm": 2.0
+            },
+            "06_front_upper": {
+              "gap_mm": 0.5
+            },
+            "05_pin_bridge": {
+              "gap_mm": 0.9
+            }
+          }
+        }
+      },
+      {
+        "height_mm": 38.4,
+        "fraction_above": 0,
+        "crest": {
+          "shift_z_mm": 0.0,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 1.0
+            },
+            "paar15_gt33_lower": {
+              "gap_at_least_mm": 2.0
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_at_least_mm": 2.0
+            },
+            "06_front_upper": {
+              "gap_mm": 1.0
+            },
+            "05_pin_bridge": {
+              "gap_at_least_mm": 2.0
+            }
+          }
+        },
+        "base": {
+          "shift_z_mm": -1.54,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 0.5
+            },
+            "paar15_gt33_lower": {
+              "gap_mm": 0.5
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_mm": 1.459499
+            },
+            "06_front_upper": {
+              "gap_mm": 0.5
+            },
+            "05_pin_bridge": {
+              "gap_mm": 0.5
+            }
+          }
+        }
+      },
+      {
+        "height_mm": 38.4,
+        "fraction_above": 0.5,
+        "crest": {
+          "shift_z_mm": 0.77,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 0.940222
+            },
+            "paar15_gt33_lower": {
+              "gap_at_least_mm": 2.0
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_at_least_mm": 2.0
+            },
+            "06_front_upper": {
+              "gap_mm": 0.952019
+            },
+            "05_pin_bridge": {
+              "gap_at_least_mm": 2.0
+            }
+          }
+        },
+        "base": {
+          "shift_z_mm": -0.77,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 0.5
+            },
+            "paar15_gt33_lower": {
+              "gap_mm": 0.518147
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_at_least_mm": 2.0
+            },
+            "06_front_upper": {
+              "gap_mm": 0.5
+            },
+            "05_pin_bridge": {
+              "gap_mm": 0.531141
+            }
+          }
+        }
+      },
+      {
+        "height_mm": 38.4,
+        "fraction_above": 1,
+        "crest": {
+          "shift_z_mm": 1.54,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 0.699851
+            },
+            "paar15_gt33_lower": {
+              "gap_at_least_mm": 2.0
+            },
+            "M6_gauge": {
+              "gap_mm": 1.635723
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_at_least_mm": 2.0
+            },
+            "06_front_upper": {
+              "gap_mm": 0.71223
+            },
+            "05_pin_bridge": {
+              "gap_at_least_mm": 2.0
+            }
+          }
+        },
+        "base": {
+          "shift_z_mm": 0.0,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 0.5
+            },
+            "paar15_gt33_lower": {
+              "gap_mm": 0.9
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_at_least_mm": 2.0
+            },
+            "06_front_upper": {
+              "gap_mm": 0.5
+            },
+            "05_pin_bridge": {
+              "gap_mm": 0.9
+            }
+          }
+        }
+      },
+      {
+        "height_mm": 38.9,
+        "fraction_above": 0,
+        "crest": {
+          "shift_z_mm": 0.0,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 1.0
+            },
+            "paar15_gt33_lower": {
+              "gap_at_least_mm": 2.0
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_at_least_mm": 2.0
+            },
+            "06_front_upper": {
+              "gap_mm": 1.0
+            },
+            "05_pin_bridge": {
+              "gap_at_least_mm": 2.0
+            }
+          }
+        },
+        "base": {
+          "shift_z_mm": -2.04,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 0.5
+            },
+            "paar15_gt33_lower": {
+              "gap_mm": 0.5
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_mm": 0.959499
+            },
+            "06_front_upper": {
+              "gap_mm": 0.5
+            },
+            "05_pin_bridge": {
+              "gap_mm": 0.5
+            }
+          }
+        }
+      },
+      {
+        "height_mm": 38.9,
+        "fraction_above": 0.5,
+        "crest": {
+          "shift_z_mm": 1.02,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 0.856897
+            },
+            "paar15_gt33_lower": {
+              "gap_at_least_mm": 2.0
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_at_least_mm": 2.0
+            },
+            "06_front_upper": {
+              "gap_mm": 0.869267
+            },
+            "05_pin_bridge": {
+              "gap_at_least_mm": 2.0
+            }
+          }
+        },
+        "base": {
+          "shift_z_mm": -1.02,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 0.5
+            },
+            "paar15_gt33_lower": {
+              "gap_mm": 0.5
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_mm": 1.979499
+            },
+            "06_front_upper": {
+              "gap_mm": 0.5
+            },
+            "05_pin_bridge": {
+              "gap_mm": 0.5
+            }
+          }
+        }
+      },
+      {
+        "height_mm": 38.9,
+        "fraction_above": 1,
+        "crest": {
+          "shift_z_mm": 2.04,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 0.603022
+            },
+            "paar15_gt33_lower": {
+              "gap_at_least_mm": 2.0
+            },
+            "M6_gauge": {
+              "gap_mm": 1.135723
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_at_least_mm": 2.0
+            },
+            "06_front_upper": {
+              "gap_mm": 0.615779
+            },
+            "05_pin_bridge": {
+              "gap_at_least_mm": 2.0
+            }
+          }
+        },
+        "base": {
+          "shift_z_mm": 0.0,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 0.5
+            },
+            "paar15_gt33_lower": {
+              "gap_mm": 0.9
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_at_least_mm": 2.0
+            },
+            "06_front_upper": {
+              "gap_mm": 0.5
+            },
+            "05_pin_bridge": {
+              "gap_mm": 0.9
+            }
+          }
+        }
+      },
+      {
+        "height_mm": 39.4,
+        "fraction_above": 0,
+        "crest": {
+          "shift_z_mm": 0.0,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 1.0
+            },
+            "paar15_gt33_lower": {
+              "gap_at_least_mm": 2.0
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_at_least_mm": 2.0
+            },
+            "06_front_upper": {
+              "gap_mm": 1.0
+            },
+            "05_pin_bridge": {
+              "gap_at_least_mm": 2.0
+            }
+          }
+        },
+        "base": {
+          "shift_z_mm": -2.54,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 0.5
+            },
+            "paar15_gt33_lower": {
+              "gap_mm": 0.5
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_mm": 0.459499
+            },
+            "06_front_upper": {
+              "gap_mm": 0.5
+            },
+            "05_pin_bridge": {
+              "gap_mm": 0.5
+            }
+          }
+        }
+      },
+      {
+        "height_mm": 39.4,
+        "fraction_above": 0.5,
+        "crest": {
+          "shift_z_mm": 1.27,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 0.781394
+            },
+            "paar15_gt33_lower": {
+              "gap_at_least_mm": 2.0
+            },
+            "M6_gauge": {
+              "gap_mm": 1.905722
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_at_least_mm": 2.0
+            },
+            "06_front_upper": {
+              "gap_mm": 0.793764
+            },
+            "05_pin_bridge": {
+              "gap_at_least_mm": 2.0
+            }
+          }
+        },
+        "base": {
+          "shift_z_mm": -1.27,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 0.5
+            },
+            "paar15_gt33_lower": {
+              "gap_mm": 0.5
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_mm": 1.729499
+            },
+            "06_front_upper": {
+              "gap_mm": 0.5
+            },
+            "05_pin_bridge": {
+              "gap_mm": 0.5
+            }
+          }
+        }
+      },
+      {
+        "height_mm": 39.4,
+        "fraction_above": 1,
+        "crest": {
+          "shift_z_mm": 2.54,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 0.542401
+            },
+            "paar15_gt33_lower": {
+              "gap_at_least_mm": 2.0
+            },
+            "M6_gauge": {
+              "gap_mm": 0.635723
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_at_least_mm": 2.0
+            },
+            "06_front_upper": {
+              "gap_mm": 0.555353
+            },
+            "05_pin_bridge": {
+              "gap_at_least_mm": 2.0
+            }
+          }
+        },
+        "base": {
+          "shift_z_mm": 0.0,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 0.5
+            },
+            "paar15_gt33_lower": {
+              "gap_mm": 0.9
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_at_least_mm": 2.0
+            },
+            "06_front_upper": {
+              "gap_mm": 0.5
+            },
+            "05_pin_bridge": {
+              "gap_mm": 0.9
+            }
+          }
+        }
+      },
+      {
+        "height_mm": 39.9,
+        "fraction_above": 0,
+        "crest": {
+          "shift_z_mm": 0.0,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 1.0
+            },
+            "paar15_gt33_lower": {
+              "gap_at_least_mm": 2.0
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_at_least_mm": 2.0
+            },
+            "06_front_upper": {
+              "gap_mm": 1.0
+            },
+            "05_pin_bridge": {
+              "gap_at_least_mm": 2.0
+            }
+          }
+        },
+        "base": {
+          "shift_z_mm": -3.04,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 0.5
+            },
+            "paar15_gt33_lower": {
+              "gap_mm": 0.5
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "overlap_mm3": 0.865870935,
+              "bounds_mm": [
+                [
+                  0.0,
+                  31.5,
+                  -21.07572
+                ],
+                [
+                  3.35455,
+                  41.61621,
+                  -21.03522
+                ]
+              ]
+            },
+            "06_front_upper": {
+              "gap_mm": 0.5
+            },
+            "05_pin_bridge": {
+              "gap_mm": 0.5
+            }
+          }
+        }
+      },
+      {
+        "height_mm": 39.9,
+        "fraction_above": 0.5,
+        "crest": {
+          "shift_z_mm": 1.52,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 0.705891
+            },
+            "paar15_gt33_lower": {
+              "gap_at_least_mm": 2.0
+            },
+            "M6_gauge": {
+              "gap_mm": 1.655722
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_at_least_mm": 2.0
+            },
+            "06_front_upper": {
+              "gap_mm": 0.718261
+            },
+            "05_pin_bridge": {
+              "gap_at_least_mm": 2.0
+            }
+          }
+        },
+        "base": {
+          "shift_z_mm": -1.52,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 0.5
+            },
+            "paar15_gt33_lower": {
+              "gap_mm": 0.5
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_mm": 1.479499
+            },
+            "06_front_upper": {
+              "gap_mm": 0.5
+            },
+            "05_pin_bridge": {
+              "gap_mm": 0.5
+            }
+          }
+        }
+      },
+      {
+        "height_mm": 39.9,
+        "fraction_above": 1,
+        "crest": {
+          "shift_z_mm": 3.04,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 0.152464
+            },
+            "paar15_gt33_lower": {
+              "gap_at_least_mm": 2.0
+            },
+            "M6_gauge": {
+              "gap_mm": 0.135723
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_at_least_mm": 2.0
+            },
+            "06_front_upper": {
+              "gap_mm": 0.152464
+            },
+            "05_pin_bridge": {
+              "gap_at_least_mm": 2.0
+            }
+          }
+        },
+        "base": {
+          "shift_z_mm": 0.0,
+          "contacts": {
+            "paar15_gt33_upper": {
+              "gap_mm": 0.5
+            },
+            "paar15_gt33_lower": {
+              "gap_mm": 0.9
+            },
+            "M6_gauge": {
+              "gap_at_least_mm": 2.0
+            },
+            "m4_magazine_shifted_ref": {
+              "gap_at_least_mm": 2.0
+            },
+            "06_front_upper": {
+              "gap_mm": 0.5
+            },
+            "05_pin_bridge": {
+              "gap_mm": 0.9
+            }
+          }
+        }
+      }
+    ]
+  },
+  "end_lengths": {
+    "scope": "Independent LDX end patches; positive = longer. Ring follows nose, chamber fixed. No Arcturus cut assumed.",
+    "rear_pin_to_wall_mm": 23.85,
+    "rear_pin_to_shell_end_mm": {
+      "ldx_gt33_lower_7075": 23.20572,
+      "ldx_gt33_upper_7075": 22.88572
+    },
+    "rear_to_wall": [
+      {
+        "extra_length_mm": -1,
+        "ldx_gt33_lower_7075": {
+          "gap_mm": 1.644286
+        },
+        "ldx_gt33_upper_7075": {
+          "gap_mm": 1.964276
+        }
+      },
+      {
+        "extra_length_mm": -0.5,
+        "ldx_gt33_lower_7075": {
+          "gap_mm": 1.144286
+        },
+        "ldx_gt33_upper_7075": {
+          "gap_mm": 1.464276
+        }
+      },
+      {
+        "extra_length_mm": 0,
+        "ldx_gt33_lower_7075": {
+          "gap_mm": 0.644286
+        },
+        "ldx_gt33_upper_7075": {
+          "gap_mm": 0.964276
+        }
+      },
+      {
+        "extra_length_mm": 0.5,
+        "ldx_gt33_lower_7075": {
+          "gap_mm": 0.144286
+        },
+        "ldx_gt33_upper_7075": {
+          "gap_mm": 0.464276
+        }
+      },
+      {
+        "extra_length_mm": 1,
+        "ldx_gt33_lower_7075": {
+          "overlap_mm3": 13.287446498,
+          "bounds_mm": [
+            [
+              -8.51555,
+              194.3,
+              -21.25245
+            ],
+            [
+              8.51555,
+              194.65572,
+              -17.17572
+            ]
+          ]
+        },
+        "ldx_gt33_upper_7075": {
+          "overlap_mm3": 5.408573455,
+          "bounds_mm": [
+            [
+              -9.69455,
+              194.3,
+              -17.07572
+            ],
+            [
+              9.69489,
+              194.33572,
+              9.75221
+            ]
+          ]
+        }
+      }
+    ],
+    "front_to_chamber": [
+      {
+        "extra_length_mm": -1,
+        "nose_to_chamber": {
+          "gap_mm": 1.497023
+        },
+        "ring_to_chamber": {
+          "gap_mm": 0.08498
+        }
+      },
+      {
+        "extra_length_mm": -0.5,
+        "nose_to_chamber": {
+          "gap_mm": 1.163097
+        },
+        "ring_to_chamber": {
+          "gap_mm": 0.074977
+        }
+      },
+      {
+        "extra_length_mm": 0,
+        "nose_to_chamber": {
+          "gap_mm": 0.977282
+        },
+        "ring_to_chamber": {
+          "gap_mm": 0.074977
+        }
+      },
+      {
+        "extra_length_mm": 0.5,
+        "nose_to_chamber": {
+          "gap_mm": 0.835716
+        },
+        "ring_to_chamber": {
+          "gap_mm": 0.074977
+        }
+      },
+      {
+        "extra_length_mm": 1,
+        "nose_to_chamber": {
+          "gap_mm": 0.335716
+        },
+        "ring_to_chamber": {
+          "gap_mm": 0.074977
+        }
+      }
+    ]
+  }
+}
