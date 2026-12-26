@@ -1,0 +1,1446 @@
+{
+  "status": "REVIEW",
+  "scope": "Static reference meshes, not physical fit or motion",
+  "glb_sha256": "aa9117e9c51fc2801fa6b7ade1b65d6df9f07931b8ac5c41339294e00895e08c",
+  "volume_threshold_mm3": 0.0001,
+  "gap_cutoff_mm": 2.0,
+  "sets": {
+    "preview": {
+      "members": [
+        "barrel_mount_shifted",
+        "barrel_shifted",
+        "front_pin_shifted",
+        "gt33_nose_bushing_15to12",
+        "handguard_v2_shifted",
+        "ldx_gt33_lower_7075",
+        "ldx_gt33_upper_7075",
+        "m4_magazine_shifted_ref",
+        "mag_button1_right",
+        "mag_button_2_left_ambi",
+        "paar15_gt33_buffer_tube_qsc",
+        "paar15_gt33_lower",
+        "paar15_gt33_mag_catch",
+        "paar15_gt33_sling_plate_qsc",
+        "paar15_gt33_upper",
+        "rear_pin_aligned",
+        "rotary_m4_hopup_ref",
+        "simplified_stock_bit"
+      ],
+      "pairs": 153,
+      "overlaps": [
+        [
+          "handguard_v2_shifted",
+          "paar15_gt33_upper"
+        ],
+        [
+          "ldx_gt33_lower_7075",
+          "ldx_gt33_upper_7075"
+        ]
+      ]
+    },
+    "standard": {
+      "members": [
+        "M3_gauge_21",
+        "M3_gauge_35",
+        "M6_gauge",
+        "barrel_mount_shifted",
+        "barrel_shifted",
+        "barrel_square_nut_retainer",
+        "bottom_rail",
+        "front_pin_shifted",
+        "front_screw_plug",
+        "gasblock",
+        "gt33_nose_bushing_15to12",
+        "handguard_v2_shifted",
+        "ldx_gt33_lower_7075",
+        "ldx_gt33_upper_7075",
+        "left__right_rail",
+        "m4_magazine_shifted_ref",
+        "mag_button1_right",
+        "mag_button_2_left_ambi",
+        "mag_release_link",
+        "muzzle_device_p1",
+        "muzzle_device_p2",
+        "opposite_rail",
+        "paar15_gt33_buffer_tube_qsc",
+        "paar15_gt33_lower",
+        "paar15_gt33_mag_catch",
+        "paar15_gt33_sling_plate_qsc",
+        "paar15_gt33_upper",
+        "rear_pin_aligned",
+        "right_selector_plug",
+        "rotary_m4_hopup_ref",
+        "simplified_buttpad",
+        "simplified_stock_bit",
+        "simplified_stock_latch"
+      ],
+      "pairs": 528,
+      "overlaps": [
+        [
+          "handguard_v2_shifted",
+          "paar15_gt33_upper"
+        ],
+        [
+          "ldx_gt33_lower_7075",
+          "ldx_gt33_upper_7075"
+        ],
+        [
+          "mag_release_link",
+          "paar15_gt33_lower"
+        ]
+      ]
+    },
+    "plus_50": {
+      "members": [
+        "M3_gauge_21",
+        "M3_gauge_35",
+        "M6_gauge",
+        "barrel_extention_+50mm",
+        "barrel_mount_shifted",
+        "barrel_square_nut_retainer",
+        "bottom_rail",
+        "extendable_barrel_pt1",
+        "front_pin_shifted",
+        "front_screw_plug",
+        "gasblock",
+        "gt33_nose_bushing_15to12",
+        "handguard_v2_shifted",
+        "ldx_gt33_lower_7075",
+        "ldx_gt33_upper_7075",
+        "left__right_rail",
+        "m4_magazine_shifted_ref",
+        "mag_button1_right",
+        "mag_button_2_left_ambi",
+        "mag_release_link",
+        "muzzle_device_p1_forward_50",
+        "muzzle_device_p2_forward_50",
+        "opposite_rail",
+        "paar15_gt33_buffer_tube_qsc",
+        "paar15_gt33_lower",
+        "paar15_gt33_mag_catch",
+        "paar15_gt33_sling_plate_qsc",
+        "paar15_gt33_upper",
+        "rear_pin_aligned",
+        "right_selector_plug",
+        "rotary_m4_hopup_ref",
+        "simplified_buttpad",
+        "simplified_stock_bit",
+        "simplified_stock_latch"
+      ],
+      "pairs": 561,
+      "overlaps": [
+        [
+          "handguard_v2_shifted",
+          "paar15_gt33_upper"
+        ],
+        [
+          "ldx_gt33_lower_7075",
+          "ldx_gt33_upper_7075"
+        ],
+        [
+          "mag_release_link",
+          "paar15_gt33_lower"
+        ]
+      ]
+    }
+  },
+  "distinct_pairs": 654,
+  "near_or_overlapping": [
+    {
+      "parts": [
+        "M3_gauge_21",
+        "barrel_mount_shifted"
+      ],
+      "gap_mm": 0.145999
+    },
+    {
+      "parts": [
+        "M3_gauge_21",
+        "handguard_v2_shifted"
+      ],
+      "gap_mm": 0.14597
+    },
+    {
+      "parts": [
+        "M3_gauge_21",
+        "paar15_gt33_upper"
+      ],
+      "gap_mm": 0.14597
+    },
+    {
+      "parts": [
+        "M3_gauge_35",
+        "barrel_mount_shifted"
+      ],
+      "gap_mm": 0.145999
+    },
+    {
+      "parts": [
+        "M3_gauge_35",
+        "handguard_v2_shifted"
+      ],
+      "gap_mm": 0.145968
+    },
+    {
+      "parts": [
+        "M3_gauge_35",
+        "paar15_gt33_upper"
+      ],
+      "gap_mm": 0.145968
+    },
+    {
+      "parts": [
+        "M6_gauge",
+        "barrel_mount_shifted"
+      ],
+      "gap_mm": 0.142326
+    },
+    {
+      "parts": [
+        "M6_gauge",
+        "gasblock"
+      ],
+      "gap_mm": 0.142326
+    },
+    {
+      "parts": [
+        "M6_gauge",
+        "handguard_v2_shifted"
+      ],
+      "gap_mm": 0.142326
+    },
+    {
+      "parts": [
+        "M6_gauge",
+        "ldx_gt33_upper_7075"
+      ],
+      "gap_mm": 1.075722
+    },
+    {
+      "parts": [
+        "M6_gauge",
+        "paar15_gt33_lower"
+      ],
+      "gap_mm": 0.142326
+    },
+    {
+      "parts": [
+        "M6_gauge",
+        "paar15_gt33_upper"
+      ],
+      "gap_mm": 0.142326
+    },
+    {
+      "parts": [
+        "barrel_extention_+50mm",
+        "extendable_barrel_pt1"
+      ],
+      "gap_mm": 0.057277
+    },
+    {
+      "parts": [
+        "barrel_extention_+50mm",
+        "gasblock"
+      ],
+      "gap_mm": 0.192133
+    },
+    {
+      "parts": [
+        "barrel_extention_+50mm",
+        "muzzle_device_p1_forward_50"
+      ],
+      "gap_mm": 0.092318
+    },
+    {
+      "parts": [
+        "barrel_extention_+50mm",
+        "muzzle_device_p2_forward_50"
+      ],
+      "gap_mm": 0.092318
+    },
+    {
+      "parts": [
+        "barrel_mount_shifted",
+        "barrel_shifted"
+      ],
+      "gap_mm": 0.091072
+    },
+    {
+      "parts": [
+        "barrel_mount_shifted",
+        "barrel_square_nut_retainer"
+      ],
+      "gap_mm": 0.192146
+    },
+    {
+      "parts": [
+        "barrel_mount_shifted",
+        "extendable_barrel_pt1"
+      ],
+      "gap_mm": 0.091073
+    },
+    {
+      "parts": [
+        "barrel_mount_shifted",
+        "handguard_v2_shifted"
+      ],
+      "gap_mm": 0.0
+    },
+    {
+      "parts": [
+        "barrel_mount_shifted",
+        "paar15_gt33_upper"
+      ],
+      "gap_mm": 0.170235
+    },
+    {
+      "parts": [
+        "barrel_mount_shifted",
+        "rotary_m4_hopup_ref"
+      ],
+      "gap_mm": 0.0
+    },
+    {
+      "parts": [
+        "barrel_shifted",
+        "gasblock"
+      ],
+      "gap_mm": 0.192135
+    },
+    {
+      "parts": [
+        "barrel_shifted",
+        "muzzle_device_p1"
+      ],
+      "gap_mm": 0.092319
+    },
+    {
+      "parts": [
+        "barrel_shifted",
+        "muzzle_device_p2"
+      ],
+      "gap_mm": 0.09232
+    },
+    {
+      "parts": [
+        "barrel_square_nut_retainer",
+        "rotary_m4_hopup_ref"
+      ],
+      "gap_mm": 1.299987
+    },
+    {
+      "parts": [
+        "bottom_rail",
+        "gasblock"
+      ],
+      "gap_mm": 0.199997
+    },
+    {
+      "parts": [
+        "bottom_rail",
+        "handguard_v2_shifted"
+      ],
+      "gap_mm": 0.15
+    },
+    {
+      "parts": [
+        "bottom_rail",
+        "paar15_gt33_upper"
+      ],
+      "gap_mm": 0.282844
+    },
+    {
+      "parts": [
+        "extendable_barrel_pt1",
+        "gasblock"
+      ],
+      "gap_mm": 0.199997
+    },
+    {
+      "parts": [
+        "front_pin_shifted",
+        "paar15_gt33_lower"
+      ],
+      "gap_mm": 0.0
+    },
+    {
+      "parts": [
+        "front_pin_shifted",
+        "paar15_gt33_upper"
+      ],
+      "gap_mm": 0.142447
+    },
+    {
+      "parts": [
+        "front_screw_plug",
+        "gasblock"
+      ],
+      "gap_mm": 0.0
+    },
+    {
+      "parts": [
+        "gasblock",
+        "handguard_v2_shifted"
+      ],
+      "gap_mm": 0.199991
+    },
+    {
+      "parts": [
+        "gt33_nose_bushing_15to12",
+        "ldx_gt33_upper_7075"
+      ],
+      "gap_mm": 0.095716
+    },
+    {
+      "parts": [
+        "gt33_nose_bushing_15to12",
+        "rotary_m4_hopup_ref"
+      ],
+      "gap_mm": 0.074977
+    },
+    {
+      "parts": [
+        "handguard_v2_shifted",
+        "left__right_rail"
+      ],
+      "gap_mm": 0.15
+    },
+    {
+      "parts": [
+        "handguard_v2_shifted",
+        "opposite_rail"
+      ],
+      "gap_mm": 0.15
+    },
+    {
+      "parts": [
+        "handguard_v2_shifted",
+        "paar15_gt33_upper"
+      ],
+      "overlap_mm3": 0.550294732,
+      "bounds_mm": [
+        [
+          -6.0,
+          -47.59999,
+          17.45
+        ],
+        [
+          6.0,
+          -17.79999,
+          31.0
+        ]
+      ]
+    },
+    {
+      "parts": [
+        "ldx_gt33_lower_7075",
+        "ldx_gt33_upper_7075"
+      ],
+      "overlap_mm3": 0.000300312,
+      "bounds_mm": [
+        [
+          -4.0,
+          166.20572,
+          -26.24162
+        ],
+        [
+          3.0003,
+          182.6733,
+          -17.17572
+        ]
+      ]
+    },
+    {
+      "parts": [
+        "ldx_gt33_lower_7075",
+        "mag_button_2_left_ambi"
+      ],
+      "gap_mm": 1.744556
+    },
+    {
+      "parts": [
+        "ldx_gt33_lower_7075",
+        "mag_release_link"
+      ],
+      "gap_mm": 1.430136
+    },
+    {
+      "parts": [
+        "ldx_gt33_lower_7075",
+        "paar15_gt33_lower"
+      ],
+      "gap_mm": 0.0
+    },
+    {
+      "parts": [
+        "ldx_gt33_lower_7075",
+        "paar15_gt33_mag_catch"
+      ],
+      "gap_mm": 0.062133
+    },
+    {
+      "parts": [
+        "ldx_gt33_lower_7075",
+        "paar15_gt33_upper"
+      ],
+      "gap_mm": 1.235585
+    },
+    {
+      "parts": [
+        "ldx_gt33_lower_7075",
+        "rear_pin_aligned"
+      ],
+      "gap_mm": 0.298629
+    },
+    {
+      "parts": [
+        "ldx_gt33_lower_7075",
+        "right_selector_plug"
+      ],
+      "gap_mm": 1.2
+    },
+    {
+      "parts": [
+        "ldx_gt33_upper_7075",
+        "m4_magazine_shifted_ref"
+      ],
+      "gap_mm": 0.079498
+    },
+    {
+      "parts": [
+        "ldx_gt33_upper_7075",
+        "paar15_gt33_lower"
+      ],
+      "gap_mm": 0.099999
+    },
+    {
+      "parts": [
+        "ldx_gt33_upper_7075",
+        "paar15_gt33_upper"
+      ],
+      "gap_mm": 0.170926
+    },
+    {
+      "parts": [
+        "ldx_gt33_upper_7075",
+        "rear_pin_aligned"
+      ],
+      "gap_mm": 0.298552
+    },
+    {
+      "parts": [
+        "ldx_gt33_upper_7075",
+        "rotary_m4_hopup_ref"
+      ],
+      "gap_mm": 0.977282
+    },
+    {
+      "parts": [
+        "left__right_rail",
+        "paar15_gt33_upper"
+      ],
+      "gap_mm": 0.282844
+    },
+    {
+      "parts": [
+        "m4_magazine_shifted_ref",
+        "paar15_gt33_lower"
+      ],
+      "gap_mm": 0.11689
+    },
+    {
+      "parts": [
+        "m4_magazine_shifted_ref",
+        "paar15_gt33_mag_catch"
+      ],
+      "gap_mm": 0.248333
+    },
+    {
+      "parts": [
+        "m4_magazine_shifted_ref",
+        "paar15_gt33_upper"
+      ],
+      "gap_mm": 1.417888
+    },
+    {
+      "parts": [
+        "m4_magazine_shifted_ref",
+        "rotary_m4_hopup_ref"
+      ],
+      "gap_mm": 0.484558
+    },
+    {
+      "parts": [
+        "mag_button1_right",
+        "paar15_gt33_lower"
+      ],
+      "gap_mm": 0.031514
+    },
+    {
+      "parts": [
+        "mag_button1_right",
+        "paar15_gt33_mag_catch"
+      ],
+      "gap_mm": 0.043709
+    },
+    {
+      "parts": [
+        "mag_button_2_left_ambi",
+        "mag_release_link"
+      ],
+      "gap_mm": 0.2
+    },
+    {
+      "parts": [
+        "mag_button_2_left_ambi",
+        "paar15_gt33_lower"
+      ],
+      "gap_mm": 0.195707
+    },
+    {
+      "parts": [
+        "mag_button_2_left_ambi",
+        "paar15_gt33_mag_catch"
+      ],
+      "gap_mm": 1.830206
+    },
+    {
+      "parts": [
+        "mag_release_link",
+        "paar15_gt33_lower"
+      ],
+      "overlap_mm3": 0.7059184,
+      "bounds_mm": [
+        [
+          6.7,
+          78.6,
+          -39.13153
+        ],
+        [
+          7.3,
+          79.8,
+          -37.53137
+        ]
+      ]
+    },
+    {
+      "parts": [
+        "mag_release_link",
+        "paar15_gt33_mag_catch"
+      ],
+      "gap_mm": 1.099991
+    },
+    {
+      "parts": [
+        "muzzle_device_p1",
+        "muzzle_device_p2"
+      ],
+      "gap_mm": 0.2
+    },
+    {
+      "parts": [
+        "muzzle_device_p1_forward_50",
+        "muzzle_device_p2_forward_50"
+      ],
+      "gap_mm": 0.2
+    },
+    {
+      "parts": [
+        "opposite_rail",
+        "paar15_gt33_upper"
+      ],
+      "gap_mm": 0.282844
+    },
+    {
+      "parts": [
+        "paar15_gt33_buffer_tube_qsc",
+        "paar15_gt33_lower"
+      ],
+      "gap_mm": 0.199845
+    },
+    {
+      "parts": [
+        "paar15_gt33_buffer_tube_qsc",
+        "paar15_gt33_sling_plate_qsc"
+      ],
+      "gap_mm": 0.050003
+    },
+    {
+      "parts": [
+        "paar15_gt33_buffer_tube_qsc",
+        "simplified_stock_bit"
+      ],
+      "gap_mm": 0.199997
+    },
+    {
+      "parts": [
+        "paar15_gt33_buffer_tube_qsc",
+        "simplified_stock_latch"
+      ],
+      "gap_mm": 0.292013
+    },
+    {
+      "parts": [
+        "paar15_gt33_lower",
+        "paar15_gt33_mag_catch"
+      ],
+      "gap_mm": 0.0
+    },
+    {
+      "parts": [
+        "paar15_gt33_lower",
+        "paar15_gt33_sling_plate_qsc"
+      ],
+      "gap_mm": 0.0
+    },
+    {
+      "parts": [
+        "paar15_gt33_lower",
+        "paar15_gt33_upper"
+      ],
+      "gap_mm": 0.119995
+    },
+    {
+      "parts": [
+        "paar15_gt33_lower",
+        "rear_pin_aligned"
+      ],
+      "gap_mm": 0.099999
+    },
+    {
+      "parts": [
+        "paar15_gt33_lower",
+        "right_selector_plug"
+      ],
+      "gap_mm": 0.0
+    },
+    {
+      "parts": [
+        "paar15_gt33_lower",
+        "simplified_stock_bit"
+      ],
+      "gap_mm": 0.583095
+    },
+    {
+      "parts": [
+        "paar15_gt33_upper",
+        "rotary_m4_hopup_ref"
+      ],
+      "gap_mm": 0.340703
+    },
+    {
+      "parts": [
+        "simplified_buttpad",
+        "simplified_stock_bit"
+      ],
+      "gap_mm": 0.199973
+    },
+    {
+      "parts": [
+        "simplified_stock_bit",
+        "simplified_stock_latch"
+      ],
+      "gap_mm": 0.19999
+    }
+  ],
+  "feed_gauge": {
+    "source": "https://mpairsoft.ru/product/kamera-hop-up-m4-mpower-plastik/",
+    "scope": "Outer cylinder vs reference magazine only; assumed depth, X lateral, +Y toward stock",
+    "xy_mm": [
+      0.0,
+      16.93
+    ],
+    "z_mm": [
+      -23.5,
+      -21.035221099853516
+    ],
+    "trials": [
+      {
+        "od_mm": 8.0,
+        "dx_mm": -0.1,
+        "dy_mm": -0.1,
+        "gap_mm": 0.35508
+      },
+      {
+        "od_mm": 8.0,
+        "dx_mm": -0.1,
+        "dy_mm": 0.0,
+        "gap_mm": 0.389606
+      },
+      {
+        "od_mm": 8.0,
+        "dx_mm": -0.1,
+        "dy_mm": 0.1,
+        "gap_mm": 0.342688
+      },
+      {
+        "od_mm": 8.0,
+        "dx_mm": 0.0,
+        "dy_mm": -0.1,
+        "gap_mm": 0.40035
+      },
+      {
+        "od_mm": 8.0,
+        "dx_mm": 0.0,
+        "dy_mm": 0.0,
+        "gap_mm": 0.482529
+      },
+      {
+        "od_mm": 8.0,
+        "dx_mm": 0.0,
+        "dy_mm": 0.1,
+        "gap_mm": 0.38282
+      },
+      {
+        "od_mm": 8.0,
+        "dx_mm": 0.1,
+        "dy_mm": -0.1,
+        "gap_mm": 0.357612
+      },
+      {
+        "od_mm": 8.0,
+        "dx_mm": 0.1,
+        "dy_mm": 0.0,
+        "gap_mm": 0.392939
+      },
+      {
+        "od_mm": 8.0,
+        "dx_mm": 0.1,
+        "dy_mm": 0.1,
+        "gap_mm": 0.345007
+      },
+      {
+        "od_mm": 8.78,
+        "dx_mm": -0.1,
+        "dy_mm": -0.1,
+        "overlap_mm3": 0.273183512,
+        "bounds_mm": [
+          [
+            -4.48769,
+            12.46157,
+            -23.5
+          ],
+          [
+            -0.53312,
+            16.69072,
+            -21.3524
+          ]
+        ]
+      },
+      {
+        "od_mm": 8.78,
+        "dx_mm": -0.1,
+        "dy_mm": 0.0,
+        "gap_mm": 0.0
+      },
+      {
+        "od_mm": 8.78,
+        "dx_mm": -0.1,
+        "dy_mm": 0.1,
+        "overlap_mm3": 0.43194147,
+        "bounds_mm": [
+          [
+            -4.49,
+            16.99394,
+            -23.5
+          ],
+          [
+            0.25365,
+            21.42,
+            -21.32479
+          ]
+        ]
+      },
+      {
+        "od_mm": 8.78,
+        "dx_mm": 0.0,
+        "dy_mm": -0.1,
+        "gap_mm": 0.01035
+      },
+      {
+        "od_mm": 8.78,
+        "dx_mm": 0.0,
+        "dy_mm": 0.0,
+        "gap_mm": 0.092539
+      },
+      {
+        "od_mm": 8.78,
+        "dx_mm": 0.0,
+        "dy_mm": 0.1,
+        "overlap_mm3": 0.017482668,
+        "bounds_mm": [
+          [
+            -1.47521,
+            21.16455,
+            -23.5
+          ],
+          [
+            1.44575,
+            21.41983,
+            -21.45566
+          ]
+        ]
+      },
+      {
+        "od_mm": 8.78,
+        "dx_mm": 0.1,
+        "dy_mm": -0.1,
+        "overlap_mm3": 0.243913293,
+        "bounds_mm": [
+          [
+            0.54811,
+            12.46301,
+            -23.5
+          ],
+          [
+            4.48518,
+            16.62765,
+            -21.35809
+          ]
+        ]
+      },
+      {
+        "od_mm": 8.78,
+        "dx_mm": 0.1,
+        "dy_mm": 0.0,
+        "gap_mm": 0.002942
+      },
+      {
+        "od_mm": 8.78,
+        "dx_mm": 0.1,
+        "dy_mm": 0.1,
+        "overlap_mm3": 0.401576503,
+        "bounds_mm": [
+          [
+            -0.26572,
+            17.15342,
+            -23.5
+          ],
+          [
+            4.48811,
+            21.42,
+            -21.32996
+          ]
+        ]
+      },
+      {
+        "od_mm": 8.8,
+        "dx_mm": -0.1,
+        "dy_mm": -0.1,
+        "overlap_mm3": 0.415273379,
+        "bounds_mm": [
+          [
+            -4.5,
+            12.4358,
+            -23.5
+          ],
+          [
+            -0.32503,
+            17.2186,
+            -21.33014
+          ]
+        ]
+      },
+      {
+        "od_mm": 8.8,
+        "dx_mm": -0.1,
+        "dy_mm": 0.0,
+        "overlap_mm3": 0.036807794,
+        "bounds_mm": [
+          [
+            -4.5,
+            15.36406,
+            -23.5
+          ],
+          [
+            -3.86449,
+            19.20767,
+            -21.43804
+          ]
+        ]
+      },
+      {
+        "od_mm": 8.8,
+        "dx_mm": -0.1,
+        "dy_mm": 0.1,
+        "overlap_mm3": 0.59216001,
+        "bounds_mm": [
+          [
+            -4.5,
+            16.82254,
+            -23.5
+          ],
+          [
+            0.47752,
+            21.43,
+            -21.30261
+          ]
+        ]
+      },
+      {
+        "od_mm": 8.8,
+        "dx_mm": 0.0,
+        "dy_mm": -0.1,
+        "gap_mm": 0.00035
+      },
+      {
+        "od_mm": 8.8,
+        "dx_mm": 0.0,
+        "dy_mm": 0.0,
+        "gap_mm": 0.08254
+      },
+      {
+        "od_mm": 8.8,
+        "dx_mm": 0.0,
+        "dy_mm": 0.1,
+        "overlap_mm3": 0.091415937,
+        "bounds_mm": [
+          [
+            -2.423,
+            20.70255,
+            -23.5
+          ],
+          [
+            2.34454,
+            21.43,
+            -21.40699
+          ]
+        ]
+      },
+      {
+        "od_mm": 8.8,
+        "dx_mm": 0.1,
+        "dy_mm": -0.1,
+        "overlap_mm3": 0.381676997,
+        "bounds_mm": [
+          [
+            0.33018,
+            12.43603,
+            -23.5
+          ],
+          [
+            4.5,
+            17.15088,
+            -21.33578
+          ]
+        ]
+      },
+      {
+        "od_mm": 8.8,
+        "dx_mm": 0.1,
+        "dy_mm": 0.0,
+        "overlap_mm3": 0.017611143,
+        "bounds_mm": [
+          [
+            4.09213,
+            15.84298,
+            -23.5
+          ],
+          [
+            4.5,
+            18.77992,
+            -21.45626
+          ]
+        ]
+      },
+      {
+        "od_mm": 8.8,
+        "dx_mm": 0.1,
+        "dy_mm": 0.1,
+        "overlap_mm3": 0.559594309,
+        "bounds_mm": [
+          [
+            -0.48046,
+            16.86731,
+            -23.5
+          ],
+          [
+            4.5,
+            21.43,
+            -21.3077
+          ]
+        ]
+      },
+      {
+        "od_mm": 8.82,
+        "dx_mm": -0.1,
+        "dy_mm": -0.1,
+        "overlap_mm3": 0.578277472,
+        "bounds_mm": [
+          [
+            -4.51,
+            12.42,
+            -23.5
+          ],
+          [
+            0.18977,
+            17.7101,
+            -21.30788
+          ]
+        ]
+      },
+      {
+        "od_mm": 8.82,
+        "dx_mm": -0.1,
+        "dy_mm": 0.0,
+        "overlap_mm3": 0.127775634,
+        "bounds_mm": [
+          [
+            -4.51,
+            14.7708,
+            -23.5
+          ],
+          [
+            -3.49002,
+            19.75042,
+            -21.39663
+          ]
+        ]
+      },
+      {
+        "od_mm": 8.82,
+        "dx_mm": -0.1,
+        "dy_mm": 0.1,
+        "overlap_mm3": 0.770897482,
+        "bounds_mm": [
+          [
+            -4.51,
+            16.3334,
+            -23.5
+          ],
+          [
+            0.94903,
+            21.44,
+            -21.28604
+          ]
+        ]
+      },
+      {
+        "od_mm": 8.82,
+        "dx_mm": 0.0,
+        "dy_mm": -0.1,
+        "overlap_mm3": 0.032684547,
+        "bounds_mm": [
+          [
+            -1.76535,
+            12.42,
+            -23.5
+          ],
+          [
+            1.73811,
+            12.78893,
+            -21.44209
+          ]
+        ]
+      },
+      {
+        "od_mm": 8.82,
+        "dx_mm": 0.0,
+        "dy_mm": 0.0,
+        "gap_mm": 0.07254
+      },
+      {
+        "od_mm": 8.82,
+        "dx_mm": 0.0,
+        "dy_mm": 0.1,
+        "overlap_mm3": 0.203097405,
+        "bounds_mm": [
+          [
+            -2.91292,
+            20.34084,
+            -23.5
+          ],
+          [
+            2.87082,
+            21.44,
+            -21.37484
+          ]
+        ]
+      },
+      {
+        "od_mm": 8.82,
+        "dx_mm": 0.1,
+        "dy_mm": -0.1,
+        "overlap_mm3": 0.541032255,
+        "bounds_mm": [
+          [
+            -0.18977,
+            12.42,
+            -23.5
+          ],
+          [
+            4.51,
+            17.62263,
+            -21.31351
+          ]
+        ]
+      },
+      {
+        "od_mm": 8.82,
+        "dx_mm": 0.1,
+        "dy_mm": 0.0,
+        "overlap_mm3": 0.094760324,
+        "bounds_mm": [
+          [
+            3.53142,
+            14.83412,
+            -23.5
+          ],
+          [
+            4.51,
+            19.70001,
+            -21.40734
+          ]
+        ]
+      },
+      {
+        "od_mm": 8.82,
+        "dx_mm": 0.1,
+        "dy_mm": 0.1,
+        "overlap_mm3": 0.735196842,
+        "bounds_mm": [
+          [
+            -0.96076,
+            16.38998,
+            -23.5
+          ],
+          [
+            4.51,
+            21.44,
+            -21.28989
+          ]
+        ]
+      }
+    ]
+  },
+  "comparison": {
+    "registration": "Cylinder axis + rear pin Y only. Siris vs Rev 2.1; Atelier shell vs stock PAAR15.",
+    "siris_778454_vs_rev21": {
+      "paar15_gt33_lower": {
+        "overlap_mm3": 617.120332524,
+        "bounds_mm": [
+          [
+            -9.0,
+            79.1075,
+            -49.30631
+          ],
+          [
+            12.0,
+            172.3462,
+            -18.42178
+          ]
+        ]
+      },
+      "paar15_gt33_upper": {
+        "gap_mm": 0.240612
+      },
+      "paar15_gt33_mag_catch": {
+        "overlap_mm3": 138.016409743,
+        "bounds_mm": [
+          [
+            -9.0,
+            80.89999,
+            -38.29905
+          ],
+          [
+            9.0,
+            86.79457,
+            -32.40095
+          ]
+        ]
+      },
+      "m4_magazine_shifted_ref": {
+        "overlap_mm3": 22.163496392,
+        "bounds_mm": [
+          [
+            -8.36603,
+            51.31121,
+            -24.10535
+          ],
+          [
+            8.36603,
+            72.54915,
+            -24.03522
+          ]
+        ]
+      },
+      "M6_gauge": {
+        "gap_mm": 0.705349
+      }
+    },
+    "atelier_199120_vs_stock": {
+      "original": {
+        "overlap_mm3": 77.92312239,
+        "bounds_mm": [
+          [
+            -9.1,
+            63.71152,
+            -64.42349
+          ],
+          [
+            10.0,
+            175.0,
+            -17.57969
+          ]
+        ]
+      },
+      "wide": {
+        "overlap_mm3": 4.766492078,
+        "bounds_mm": [
+          [
+            -9.1,
+            63.71152,
+            -27.57969
+          ],
+          [
+            10.0,
+            175.0,
+            -17.57969
+          ]
+        ]
+      },
+      "microswitch": {
+        "overlap_mm3": 4.766492078,
+        "bounds_mm": [
+          [
+            -9.1,
+            63.71152,
+            -27.57969
+          ],
+          [
+            10.0,
+            175.0,
+            -17.57969
+          ]
+        ]
+      },
+      "rear_pin": {
+        "overlap_mm3": 15.417490656,
+        "bounds_mm": [
+          [
+            -9.1,
+            167.48312,
+            -21.38712
+          ],
+          [
+            9.1,
+            172.5147,
+            -19.78826
+          ]
+        ]
+      },
+      "upper": {
+        "overlap_mm3": 4.769062287,
+        "bounds_mm": [
+          [
+            -2.2,
+            148.91,
+            22.0
+          ],
+          [
+            2.2,
+            155.06,
+            22.75461
+          ]
+        ]
+      },
+      "M6_gauge": {
+        "overlap_mm3": 13.730219781,
+        "bounds_mm": [
+          [
+            -2.03546,
+            148.91,
+            22.0
+          ],
+          [
+            2.03546,
+            155.06,
+            22.8
+          ]
+        ]
+      }
+    },
+    "stock_tube_vs_lowers": {
+      "original": {
+        "gap_mm": 0.191879
+      },
+      "wide": {
+        "overlap_mm3": 23.564012815,
+        "bounds_mm": [
+          [
+            -18.7,
+            205.62166,
+            1.07488
+          ],
+          [
+            18.7,
+            223.3,
+            18.54108
+          ]
+        ]
+      },
+      "microswitch": {
+        "overlap_mm3": 23.564012815,
+        "bounds_mm": [
+          [
+            -18.7,
+            205.62166,
+            1.07488
+          ],
+          [
+            18.7,
+            223.3,
+            18.54108
+          ]
+        ]
+      }
+    },
+    "vtulochka_vs_ldx": {
+      "overlap_mm3": 100.522900484,
+      "bounds_mm": [
+        [
+          -10.64066,
+          192.49509,
+          -9.0
+        ],
+        [
+          10.64046,
+          193.33572,
+          10.66491
+        ]
+      ]
+    },
+    "incompatible_rail": {
+      "handguard_v2_shifted": {
+        "overlap_mm3": 102.274762402,
+        "bounds_mm": [
+          [
+            -5.0,
+            -217.59999,
+            -23.05
+          ],
+          [
+            5.0,
+            -205.95,
+            -21.4
+          ]
+        ]
+      },
+      "gasblock": {
+        "overlap_mm3": 3228.926533216,
+        "bounds_mm": [
+          [
+            -10.55,
+            -247.79998,
+            -29.55
+          ],
+          [
+            10.55,
+            -209.79998,
+            -20.2
+          ]
+        ]
+      }
+    }
+  }
+}
